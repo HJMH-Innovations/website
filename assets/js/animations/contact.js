@@ -21,4 +21,19 @@ export function animateContact(gsap) {
       stagger: 0.08,
       ease: "power2.out",
     }, "<0.26");
+
+  const hero = document.querySelector(".contact-hero");
+  const content = document.querySelector(".contact-content");
+  if (!hero || !content) return;
+
+  gsap.to(hero, {
+    "--contact-hero-shade": 0.88,
+    ease: "none",
+    scrollTrigger: {
+      trigger: content,
+      start: () => `top ${Math.min(hero.offsetHeight, window.innerHeight * 0.85)}px`,
+      end: "top top",
+      scrub: true,
+    },
+  });
 }

@@ -9,10 +9,23 @@
 }
 
 .contact-hero {
+  --contact-hero-shade: 0;
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(8rem, 13vw, 11rem) clamp(3rem, 7vw, 6rem);
   background: radial-gradient(circle at 90% 12%, #ffffff10 0 15rem, #ffffff0b 15rem 20rem,
     #ffffff06 20rem 25rem, transparent 25rem), #112448;
   color: #fff;
+}
+
+.contact-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #060e20;
+  opacity: var(--contact-hero-shade);
+  pointer-events: none;
 }
 
 .section.contact-content {
@@ -133,14 +146,32 @@
   color: #4d5a70;
 }
 
-.contact-address-footer p,
 .contact-sample dd {
   margin: 0;
 }
 
-.contact-address-footer a {
+.contact-address-footer .contact-instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
   color: #112448;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-instagram-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.contact-instagram-dot {
+  fill: currentColor;
+  stroke: none;
 }
 
 .contact-planning {
@@ -190,9 +221,6 @@
 }
 
 .contact-sample h2 {
-  display: flex;
-  align-items: center;
-  gap: .625rem;
   margin-bottom: .75rem;
   font-size: clamp(1.35rem, 2.5vw, 1.75rem);
   letter-spacing: normal;
@@ -211,6 +239,12 @@
   font-style: normal;
 }
 
+.contact-address-line {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
 .contact-map-link {
   color: inherit;
   text-decoration: underline;
@@ -218,7 +252,9 @@
 }
 
 .contact-map-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .375rem;
   color: #4d5a70;
   font-size: .875rem;
 }
@@ -230,12 +266,20 @@
   margin: 1.25rem 0 0;
 }
 
+.contact-sample dd a {
+  color: inherit;
+}
+
 .contact-sample dt {
   font-weight: 700;
 }
 
 .contact-sample dd {
   overflow-wrap: anywhere;
+}
+
+.contact-sample dd a {
+  color: inherit;
 }
 
 @media (max-width: 767px) {

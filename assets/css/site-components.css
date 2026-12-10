@@ -48,19 +48,26 @@
 }
 
 .hjmh-footer .hjmh-footer-social {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+  padding: .5rem .75rem;
   border: 1px solid currentColor;
-  border-radius: 50%;
+  border-radius: 999px;
   color: #f7d686;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .hjmh-footer .hjmh-footer-social:hover {
   background: #f7d686;
   color: #112448;
+  text-decoration: none;
+}
+
+.hjmh-footer .hjmh-footer-social svg {
+  flex: none;
 }
 
 .hjmh-footer p {
@@ -130,6 +137,12 @@
 @media (max-width: 600px) {
   .hjmh-footer-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hjmh-footer-directory > div:last-child {
+    grid-column: 1 / -1;
+    padding-top: 1.25rem;
+    border-top: 1px solid #ffffff40;
   }
 }
 

@@ -11,15 +11,6 @@ export function Footer(page) {
               alt="HJMH Innovations Limited home" />
           </a>
           <p>High-quality printing, production and branding for individuals, businesses and organisations.</p>
-          <a class="hjmh-footer-social" href="https://www.instagram.com/hjmh.innovations/"
-            aria-label="HJMH Innovations on Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              aria-hidden="true" focusable="false">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
         </div>
         <div class="hjmh-footer-directory">
           <nav aria-labelledby="hjmh-footer-links">
@@ -46,6 +37,16 @@ export function Footer(page) {
           <div>
             <h2>Visit Us</h2>
             <address>Suite B1, SHM Complex<br />Mabushi, Abuja, Nigeria</address>
+            <a class="hjmh-footer-social" href="https://www.instagram.com/hjmh.innovations/"
+              aria-label="HJMH Innovations on Instagram" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              Instagram
+            </a>
           </div>
         </div>
       </div>
