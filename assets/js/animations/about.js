@@ -156,13 +156,10 @@ function animateFlipCards(gsap) {
   }, ({ conditions }) => {
     const captions = [];
     for (const card of cards) {
-      const timeline = gsap.timeline({
-        scrollTrigger: { trigger: card, start: "top 80%", end: "top 42%", scrub: true },
-      });
-      timeline.to(card.querySelector(".card-wrapper"), {
+      gsap.to(card.querySelector(".card-wrapper"), {
         rotationY: 180,
-        duration: 1,
         ease: "power2.inOut",
+        scrollTrigger: { trigger: card, start: "top 80%", end: "top 42%", scrub: true },
       });
 
       if (conditions.mobile) {
@@ -173,7 +170,6 @@ function animateFlipCards(gsap) {
         caption.append(...Array.from(textFace.children, (child) => child.cloneNode(true)));
         card.querySelector(".front-side").append(caption);
         captions.push(caption);
-        timeline.to(caption, { opacity: 1, duration: 0.45, ease: "power1.out" }, 0.55);
       }
     }
     return () => captions.forEach((caption) => caption.remove());

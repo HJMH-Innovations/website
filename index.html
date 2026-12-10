@@ -4,30 +4,62 @@
 
 <head>
   <meta charset="utf-8" />
-  <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
-  <title>Bobolobo - Webflow HTML website template</title>
-  <meta
-    content="Bobolobo is a heartwarming Webflow template crafted for nurseries, kindergartens, and early education spaces. With gentle colors, playful typography, and a clear structure, it helps you build trust with parents, showcase your programs, and share the joy of everyday learning. Designed for warmth, care, and connection."
-    name="description" />
-  <meta content="Bobolobo - Webflow HTML website template" property="og:title" />
-  <meta
-    content="Bobolobo is a heartwarming Webflow template crafted for nurseries, kindergartens, and early education spaces. With gentle colors, playful typography, and a clear structure, it helps you build trust with parents, showcase your programs, and share the joy of everyday learning. Designed for warmth, care, and connection."
-    property="og:description" />
-  <meta content="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907bec23d712a54a9bb2_OG.jpg"
-    property="og:image" />
-  <meta content="Bobolobo - Webflow HTML website template" name="twitter:title" />
-  <meta
-    content="Bobolobo is a heartwarming Webflow template crafted for nurseries, kindergartens, and early education spaces. With gentle colors, playful typography, and a clear structure, it helps you build trust with parents, showcase your programs, and share the joy of everyday learning. Designed for warmth, care, and connection."
-    name="twitter:description" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href="assets/bg.webm" as="video" type="video/webm" />
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const root = document.documentElement;
+      const release = () => {
+        root.classList.remove("awaiting-hero-video");
+        window.clearTimeout(deadline);
+        document.removeEventListener("loadeddata", onVideoEvent, true);
+        document.removeEventListener("error", onVideoEvent, true);
+      };
+      const onVideoEvent = (event) => {
+        if (event.target.closest?.("video[data-hero-video]")) release();
+      };
+      const deadline = window.setTimeout(release, 1800);
+      document.addEventListener("loadeddata", onVideoEvent, true);
+      document.addEventListener("error", onVideoEvent, true);
+      root.classList.add("awaiting-hero-video");
+    }
+  </script>
+  <title>HJMH Innovations | Printing &amp; Branding in Abuja</title>
+  <meta name="description"
+    content="Discover professional printing, production and branding solutions for individuals, businesses and organisations in Abuja." />
   <meta property="og:type" content="website" />
-  <meta content="summary_large_image" name="twitter:card" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <meta content="Webflow" name="generator" />
+  <meta property="og:site_name" content="HJMH Innovations Limited" />
+  <meta property="og:title" content="HJMH Innovations | Printing &amp; Branding in Abuja" />
+  <meta property="og:description"
+    content="Discover professional printing, production and branding solutions for individuals, businesses and organisations in Abuja." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HJMH Innovations | Printing &amp; Branding in Abuja" />
+  <meta name="twitter:description"
+    content="Discover professional printing, production and branding solutions for individuals, businesses and organisations in Abuja." />
+  <link rel="icon" href="assets/images/logo.webp" type="image/webp" />
+  <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
   <link href="assets/css/main.css" rel="stylesheet" type="text/css" />
   <link href="assets/css/site-components.css" rel="stylesheet" />
   <script type="module" src="assets/js/site-components.js"></script>
   <style>
-    .video-hero-home > .main-container {
+    html.awaiting-hero-video {
+      background: #112448;
+    }
+
+    html.awaiting-hero-video body {
+      visibility: hidden;
+    }
+
+    .video-hero-home {
+      background-color: #112448;
+      isolation: isolate;
+    }
+
+    .video-hero-home > video {
+      z-index: -1;
+    }
+
+    .video-hero-home>.main-container {
       position: relative;
       z-index: 1;
     }
@@ -45,8 +77,8 @@
     }
 
     .hero-home-section .overlay-hero-home {
-      background-image: linear-gradient(to top, rgb(0 0 0 / 78%), rgb(0 0 0 / 55%) 62%, transparent);
-      height: min(100%, clamp(20rem, 40vw, 30rem));
+      background-image: linear-gradient(to top, rgb(0 0 0 / 78%), rgb(0 0 0 / 55%) 66%, transparent);
+      height: min(100%, clamp(22rem, 43vw, 33rem));
       pointer-events: none;
     }
 
@@ -128,11 +160,11 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(to bottom,
-        rgb(8 21 44 / 0%) 10%,
-        rgb(8 21 44 / 15%) 28%,
-        rgb(8 21 44 / 55%) 55%,
-        rgb(8 21 44 / 84%) 82%,
-        rgb(8 21 44 / 92%) 100%);
+          rgb(8 21 44 / 0%) 10%,
+          rgb(8 21 44 / 15%) 28%,
+          rgb(8 21 44 / 55%) 55%,
+          rgb(8 21 44 / 84%) 82%,
+          rgb(8 21 44 / 92%) 100%);
     }
 
     .hjmh-service-card img[src$="illustration-branded-merchandise.webp"] {
@@ -375,7 +407,6 @@
     #services {
       scroll-margin-top: 6rem;
     }
-
   </style>
   <style>
     @media not all and (max-width: 479px) and (min-width: 0px) {
@@ -395,17 +426,13 @@
     }
   </style>
   <script type="text/javascript">
-    ! function(o, c) {
+    ! function (o, c) {
       var n = c.documentElement,
         t = " w-mod-";
       n.className += t + "js", ("ontouchstart" in o || o.DocumentTouch && c instanceof DocumentTouch) && (n.className +=
         t + "touch")
     }(window, document);
   </script>
-  <link href="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/69088fbd110ba24eb4c7fb65_32.svg"
-    rel="shortcut icon" type="image/x-icon" />
-  <link href="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/69088fbed0ce2846b890f327_256.svg"
-    rel="apple-touch-icon" />
   <style>
     * {
       -webkit-font-smoothing: antialiased;
@@ -423,15 +450,11 @@
 <body id="top" data-site-page="home">
   <div data-site-component="navbar"></div>
   <section class="section hero-home-section">
-    <div
-      data-video-urls="assets/bg_video.webm"
-      data-autoplay="true" data-loop="true" data-wf-ignore="true"
+    <div data-video-urls="assets/bg.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true"
       class="video-hero-home w-background-video w-background-video-atom"><video
-        id="6a252c54-fab7-db86-4715-17b58cc73611-video" autoplay="" loop=""
-        muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
-        <source
-          src="assets/bg_video.webm"
-          data-wf-ignore="true" />
+        id="6a252c54-fab7-db86-4715-17b58cc73611-video" autoplay="" loop="" muted="" playsinline="" preload="auto"
+        data-hero-video data-wf-ignore="true" data-object-fit="cover">
+        <source src="assets/bg.webm" type="video/webm" data-wf-ignore="true" />
       </video>
       <div class="w-layout-blockcontainer main-container w-container">
         <div class="master-hero-home">
@@ -439,11 +462,13 @@
             class="content-hero-home">
             <p class="label-small">Printing. Production. Branding.</p>
             <h1>From idea to impression.</h1>
-            <p class="hjmh-hero-description">Bring your ideas to life with high-quality printing, professional branding and
-              innovative production solutions. From individual orders to large-scale projects, HJMH Innovations helps you make
+            <p class="hjmh-hero-description">Bring your ideas to life with high-quality printing, professional branding
+              and
+              innovative production solutions. From individual orders to large-scale projects, HJMH Innovations helps
+              you make
               the right impression.</p>
-            <div class="button-wrap-hero-home"><a href="contact.html" button=""
-                data-wf--cta-main--variant="primary" class="cta-main w-inline-block">
+            <div class="button-wrap-hero-home"><a href="contact.html" button="" data-wf--cta-main--variant="primary"
+                class="cta-main w-inline-block">
                 <div class="button-text-mask">
                   <div button-text="" class="button-text">Contact Us</div>
                 </div>
@@ -460,18 +485,18 @@
                     </svg></div>
                 </div>
                 <div button-bg="" class="button-bg"></div>
-              </a><a href="services.html" button=""
-                data-wf--cta-main--variant="secondary"
+              </a><a href="services.html" button="" data-wf--cta-main--variant="secondary"
                 class="cta-main w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f w-inline-block">
                 <div class="button-text-mask">
-                  <div button-text="" class="button-text w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f">Explore Our Services</div>
+                  <div button-text="" class="button-text w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f">Explore Our
+                    Services</div>
                 </div>
                 <div button-bg="" class="button-bg w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f"></div>
               </a></div>
           </div>
-          <a data-w-id="372f7422-1260-c410-722b-6d35dbd6ac26" style="opacity:0;filter:blur(10px)"
-            class="map-card" href="https://maps.app.goo.gl/MtaSMmXAPa51CPz18" target="_blank"
-            rel="noopener noreferrer" aria-label="Find us on Google Maps">
+          <a data-w-id="372f7422-1260-c410-722b-6d35dbd6ac26" style="opacity:0;filter:blur(10px)" class="map-card"
+            href="https://maps.app.goo.gl/MtaSMmXAPa51CPz18" target="_blank" rel="noopener noreferrer"
+            aria-label="Find us on Google Maps">
             <div class="image-wrap-map"><img
                 src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff40fcede156eedec149_Map.webp"
                 loading="lazy"
@@ -507,7 +532,8 @@
           <svg class="icon-feature-card" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
             <circle cx="24" cy="15" r="5" />
             <path d="M15 37v-3a9 9 0 0 1 18 0v3z" />
-            <path class="hjmh-icon-accent" d="M12 13a4 4 0 0 0 0 8m24-8a4 4 0 0 1 0 8M11 27a7 7 0 0 0-6 7v3h5m27-10a7 7 0 0 1 6 7v3h-5" />
+            <path class="hjmh-icon-accent"
+              d="M12 13a4 4 0 0 0 0 8m24-8a4 4 0 0 1 0 8M11 27a7 7 0 0 0-6 7v3h5m27-10a7 7 0 0 1 6 7v3h-5" />
           </svg>
           <div class="text-wrap-feature-card">
             <div class="text-h6">Who We Serve</div>
@@ -541,19 +567,12 @@
     <div class="w-layout-blockcontainer main-container w-container">
       <div class="w-layout-grid phi-halves">
         <div class="left-column">
-          <div class="image-wrap-column"><img
-              src="assets/images/print-proof.webp"
-              loading="lazy"
+          <div class="image-wrap-column"><img src="assets/images/print-proof.webp" loading="lazy"
               alt="A print technician examines a navy and amber colour proof beside a digital press."
-              class="image-cover" /></div><img
-            src="assets/images/floating-paper-swatches.webp"
-            loading="lazy"
-            alt=""
-            class="image-absolute-1" /><img
-            src="assets/images/print-halftone.svg"
-            loading="lazy" alt="" class="image-absolute-2" /><img
-            src="assets/images/print-registration.svg"
-            loading="lazy" alt="" class="image-absolute-3" />
+              class="image-cover" /></div><img src="assets/images/floating-paper-swatches.webp" loading="lazy" alt=""
+            class="image-absolute-1" /><img src="assets/images/print-halftone.svg" loading="lazy" alt=""
+            class="image-absolute-2" /><img src="assets/images/print-registration.svg" loading="lazy" alt=""
+            class="image-absolute-3" />
         </div>
         <div data-w-id="69b6a9f9-53f6-ff2f-0eb0-ea8556cc709f" style="opacity:0;filter:blur(10px)"
           class="content-column">
@@ -585,10 +604,11 @@
           large-scale projects.</p>
       </header>
       <div class="hjmh-services-grid">
-                <article class="hjmh-service-card">
+        <article class="hjmh-service-card">
           <a href="services.html#digital-printing" class="link-program-card" aria-labelledby="hjmh-service-1">
             <div class="image-wrap-program-card">
-              <img src="assets/images/service-digital-printing.webp" width="504" height="504" class="image-cover" alt="" loading="lazy" decoding="async" />
+              <img src="assets/images/service-digital-printing.webp" width="504" height="504" class="image-cover" alt=""
+                loading="lazy" decoding="async" />
             </div>
             <div class="content-program-card">
               <div class="name-wrap-program-card">
@@ -599,10 +619,11 @@
             </div>
           </a>
         </article>
-                <article class="hjmh-service-card">
+        <article class="hjmh-service-card">
           <a href="services.html#large-format-printing" class="link-program-card" aria-labelledby="hjmh-service-2">
             <div class="image-wrap-program-card">
-              <img src="assets/images/service-large-format-printing.webp" width="504" height="504" class="image-cover" alt="" loading="lazy" decoding="async" />
+              <img src="assets/images/service-large-format-printing.webp" width="504" height="504" class="image-cover"
+                alt="" loading="lazy" decoding="async" />
             </div>
             <div class="content-program-card">
               <div class="name-wrap-program-card">
@@ -613,10 +634,11 @@
             </div>
           </a>
         </article>
-                <article class="hjmh-service-card">
+        <article class="hjmh-service-card">
           <a href="services.html#corporate-stationery" class="link-program-card" aria-labelledby="hjmh-service-3">
             <div class="image-wrap-program-card">
-              <img src="assets/images/service-corporate-stationery.webp" width="504" height="504" class="image-cover" alt="" loading="lazy" decoding="async" />
+              <img src="assets/images/service-corporate-stationery.webp" width="504" height="504" class="image-cover"
+                alt="" loading="lazy" decoding="async" />
             </div>
             <div class="content-program-card">
               <div class="name-wrap-program-card">
@@ -627,10 +649,11 @@
             </div>
           </a>
         </article>
-                <article class="hjmh-service-card">
+        <article class="hjmh-service-card">
           <a href="services.html#signage" class="link-program-card" aria-labelledby="hjmh-service-4">
             <div class="image-wrap-program-card">
-              <img src="assets/images/service-signage.webp" width="504" height="504" class="image-cover" alt="" loading="lazy" decoding="async" />
+              <img src="assets/images/service-signage.webp" width="504" height="504" class="image-cover" alt=""
+                loading="lazy" decoding="async" />
             </div>
             <div class="content-program-card">
               <div class="name-wrap-program-card">
@@ -641,10 +664,11 @@
             </div>
           </a>
         </article>
-                <article class="hjmh-service-card">
+        <article class="hjmh-service-card">
           <a href="services.html#branded-merchandise" class="link-program-card" aria-labelledby="hjmh-service-5">
             <div class="image-wrap-program-card">
-              <img src="assets/images/illustration-branded-merchandise.webp" width="512" height="512" class="image-cover" alt="" loading="lazy" decoding="async" />
+              <img src="assets/images/illustration-branded-merchandise.webp" width="512" height="512"
+                class="image-cover" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="content-program-card">
               <div class="name-wrap-program-card">
@@ -655,10 +679,11 @@
             </div>
           </a>
         </article>
-                <article class="hjmh-service-card">
+        <article class="hjmh-service-card">
           <a href="services.html#promotional-materials" class="link-program-card" aria-labelledby="hjmh-service-6">
             <div class="image-wrap-program-card">
-              <img src="assets/images/service-promotional-materials.webp" width="504" height="504" class="image-cover" alt="" loading="lazy" decoding="async" />
+              <img src="assets/images/service-promotional-materials.webp" width="504" height="504" class="image-cover"
+                alt="" loading="lazy" decoding="async" />
             </div>
             <div class="content-program-card">
               <div class="name-wrap-program-card">
@@ -678,7 +703,8 @@
       <div class="hjmh-print-feature-layout">
         <div class="hjmh-print-feature-media">
           <img src="assets/images/featured-print-materials.webp" width="1400" height="700" loading="lazy"
-            decoding="async" alt="An open brochure, printed postcards and an upright campaign poster in cobalt and amber." />
+            decoding="async"
+            alt="An open brochure, printed postcards and an upright campaign poster in cobalt and amber." />
         </div>
         <div>
           <h2 id="hjmh-print-feature-title">Print that makes your message stand out.</h2>

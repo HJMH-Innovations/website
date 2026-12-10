@@ -4,7 +4,7 @@
 
 .master-navigation .logo-nav {
   width: auto;
-  height: clamp(2.375rem, 4.7vw, 3.25rem);
+  height: clamp(2.25rem, 4.45vw, 3rem);
 }
 
 .master-navigation .nav-link.w-inline-block {

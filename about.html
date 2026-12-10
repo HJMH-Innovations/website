@@ -4,24 +4,18 @@
 
 <head>
   <meta charset="utf-8" />
-  <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About Us | HJMH Innovations Limited</title>
-  <meta
-    content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation."
-    name="description" />
-  <meta content="About Us | HJMH Innovations Limited" property="og:title" />
-  <meta
-    content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation."
-    property="og:description" />
-  <meta content="assets/images/print-proof.webp" property="og:image" />
-  <meta content="About Us | HJMH Innovations Limited" name="twitter:title" />
-  <meta
-    content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation."
-    name="twitter:description" />
+  <meta name="description" content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation." />
   <meta property="og:type" content="website" />
-  <meta content="summary_large_image" name="twitter:card" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <meta content="Webflow" name="generator" />
+  <meta property="og:site_name" content="HJMH Innovations Limited" />
+  <meta property="og:title" content="About Us | HJMH Innovations Limited" />
+  <meta property="og:description" content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="About Us | HJMH Innovations Limited" />
+  <meta name="twitter:description" content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation." />
+  <link rel="icon" href="assets/images/logo.webp" type="image/webp" />
+  <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
   <link href="assets/css/main.css" rel="stylesheet" type="text/css" />
   <link href="assets/css/site-components.css" rel="stylesheet" />
   <script type="module" src="assets/js/site-components.js"></script>
@@ -50,10 +44,6 @@
         t + "touch")
     }(window, document);
   </script>
-  <link href="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/69088fbd110ba24eb4c7fb65_32.svg"
-    rel="shortcut icon" type="image/x-icon" />
-  <link href="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/69088fbed0ce2846b890f327_256.svg"
-    rel="apple-touch-icon" />
   <style>
     * {
       -webkit-font-smoothing: antialiased;
@@ -154,6 +144,7 @@
     }
     .about-card-image-caption {
       position: absolute;
+      z-index: 2;
       inset: auto 0 0;
       display: grid;
       gap: .4rem;
@@ -161,7 +152,11 @@
       background: linear-gradient(to top, #0b1830 0%, rgb(11 24 48 / .92) 52%,
         rgb(11 24 48 / .6) 78%, rgb(11 24 48 / 0) 100%);
       color: #fff;
-      opacity: 0;
+    }
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      .cards-about-section .card-side.front-side {
+        transform: rotateY(180deg);
+      }
     }
     .about-story-section .story-halves {
       align-items: center;
@@ -616,13 +611,6 @@
                   srcset="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907bbf293fab71176e8f_About-p-500.webp 500w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907bbf293fab71176e8f_About-p-800.webp 800w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907bbf293fab71176e8f_About-p-1080.webp 1080w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907bbf293fab71176e8f_About.webp 1440w"
                   alt="About" class="image-cover" /></div>
               <div class="text-sales-card">About</div>
-            </a><a href="food.html" class="sales-card w-inline-block">
-              <div class="sales-card-image"><img
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b56751ff467cf1b0a_Food.webp"
-                  loading="lazy" sizes="100vw"
-                  srcset="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b56751ff467cf1b0a_Food-p-500.webp 500w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b56751ff467cf1b0a_Food-p-800.webp 800w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b56751ff467cf1b0a_Food-p-1080.webp 1080w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b56751ff467cf1b0a_Food.webp 1440w"
-                  alt="Food" class="image-cover" /></div>
-              <div class="text-sales-card">Food</div>
             </a><a href="the-first-day-guide.html" class="sales-card w-inline-block">
               <div class="sales-card-image"><img
                   src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b6763cccf451566b9_The%20First%20Day%20Guide.webp"
@@ -630,20 +618,6 @@
                   srcset="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b6763cccf451566b9_The%20First%20Day%20Guide-p-500.webp 500w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b6763cccf451566b9_The%20First%20Day%20Guide-p-800.webp 800w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b6763cccf451566b9_The%20First%20Day%20Guide-p-1080.webp 1080w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b6763cccf451566b9_The%20First%20Day%20Guide.webp 1440w"
                   alt="The First Day Guide" class="image-cover" /></div>
               <div class="text-sales-card">First Day</div>
-            </a><a href="day-plan.html" class="sales-card w-inline-block">
-              <div class="sales-card-image"><img
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b8fec6265f0b0f21a_Day%20Plan.webp"
-                  loading="lazy" sizes="100vw"
-                  srcset="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b8fec6265f0b0f21a_Day%20Plan-p-500.webp 500w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b8fec6265f0b0f21a_Day%20Plan-p-800.webp 800w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b8fec6265f0b0f21a_Day%20Plan-p-1080.webp 1080w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b8fec6265f0b0f21a_Day%20Plan.webp 1440w"
-                  alt="Day Plan" class="image-cover" /></div>
-              <div class="text-sales-card">Day Plan</div>
-            </a><a href="documents.html" class="sales-card w-inline-block">
-              <div class="sales-card-image"><img
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b74c671ed0a93a22d_Documents.webp"
-                  loading="lazy" sizes="100vw"
-                  srcset="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b74c671ed0a93a22d_Documents-p-500.webp 500w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b74c671ed0a93a22d_Documents-p-800.webp 800w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b74c671ed0a93a22d_Documents-p-1080.webp 1080w, https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b74c671ed0a93a22d_Documents.webp 1440w"
-                  alt="Documents" class="image-cover" /></div>
-              <div class="text-sales-card">Documents</div>
             </a><a href="gallery.html" class="sales-card w-inline-block">
               <div class="sales-card-image"><img
                   src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907b258c94ed74ab4bc5_Gallery.webp"
