@@ -5,25 +5,26 @@
 <head>
   <meta charset="utf-8" />
   <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
-  <title>About | Bobolobo - Webflow HTML website template</title>
+  <title>About Us | HJMH Innovations Limited</title>
   <meta
-    content="Bobolobo is a heartwarming Webflow template crafted for nurseries, kindergartens, and early education spaces. With gentle colors, playful typography, and a clear structure, it helps you build trust with parents, showcase your programs, and share the joy of everyday learning. Designed for warmth, care, and connection."
+    content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation."
     name="description" />
-  <meta content="About | Bobolobo - Webflow HTML website template" property="og:title" />
+  <meta content="About Us | HJMH Innovations Limited" property="og:title" />
   <meta
-    content="Bobolobo is a heartwarming Webflow template crafted for nurseries, kindergartens, and early education spaces. With gentle colors, playful typography, and a clear structure, it helps you build trust with parents, showcase your programs, and share the joy of everyday learning. Designed for warmth, care, and connection."
+    content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation."
     property="og:description" />
-  <meta content="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908907bec23d712a54a9bb2_OG.jpg"
-    property="og:image" />
-  <meta content="About | Bobolobo - Webflow HTML website template" name="twitter:title" />
+  <meta content="assets/images/print-proof.webp" property="og:image" />
+  <meta content="About Us | HJMH Innovations Limited" name="twitter:title" />
   <meta
-    content="Bobolobo is a heartwarming Webflow template crafted for nurseries, kindergartens, and early education spaces. With gentle colors, playful typography, and a clear structure, it helps you build trust with parents, showcase your programs, and share the joy of everyday learning. Designed for warmth, care, and connection."
+    content="Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation."
     name="twitter:description" />
   <meta property="og:type" content="website" />
   <meta content="summary_large_image" name="twitter:card" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
   <meta content="Webflow" name="generator" />
   <link href="assets/css/main.css" rel="stylesheet" type="text/css" />
+  <link href="assets/css/site-components.css" rel="stylesheet" />
+  <script type="module" src="assets/js/site-components.js"></script>
   <style>
     @media not all and (max-width: 479px) and (min-width: 0px) {
       @media not all and (max-width: 767px) and (min-width: 480px) {
@@ -65,102 +66,147 @@
       /* Improves kerning and ligatures */
     }
   </style>
+<style>
+    .hjmh-about-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .video-stats { position: relative; overflow: hidden; }
+    .video-stats .main-container { position: relative; z-index: 1; }
+    .video-stats .main-container { z-index: 2; }
+    .video-stats {
+      --stats-blue: #0b2356;
+      background-color: var(--stats-blue);
+    }
+    .video-stats .overlay-stats-bottom {
+      background-image: linear-gradient(to top, var(--stats-blue), transparent);
+    }
+    .section.about-story-section {
+      background-color: #0b2356;
+    }
+    .about-story-layout {
+      max-width: 66rem;
+      margin-inline: auto;
+    }
+    .section.team-section {
+      padding-bottom: var(--section-padding--medium);
+    }
+    .team-grid .card-team {
+      --team-reveal-x: 0px;
+      --team-reveal-y: 0px;
+      --team-reveal-angle: 0deg;
+      translate: var(--team-reveal-x) var(--team-reveal-y);
+      rotate: var(--team-reveal-angle);
+    }
+    .team-grid-pinned .image-wrap-team {
+      height: clamp(120px, calc(100svh - 340px), 400px);
+    }
+    .team-card-description {
+      padding-top: var(--spacing--16);
+    }
+    .team-grid-animated .text-wrap-team-card {
+      opacity: 0;
+      translate: 0 .35rem;
+      transition: opacity .25s ease, translate .3s ease;
+    }
+    .team-grid-animated:not(.team-grid-complete) .card-team:hover {
+      transform: none;
+    }
+    .team-grid-animated .team-card-revealed .text-wrap-team-card,
+    .team-grid-complete .text-wrap-team-card {
+      opacity: 1;
+      translate: 0 0;
+    }
+    .section.about-testimonial-section {
+      isolation: isolate;
+      overflow: clip;
+    }
+    .cards-about-section .card-component {
+      cursor: auto;
+    }
+
+    .cards-about-section .card-component:hover {
+      z-index: auto;
+    }
+
+    .cards-about-section .card-wrapper {
+      transform-style: preserve-3d;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cards-about-section .card-side.front-side {
+        display: none;
+      }
+
+      .cards-about-section .card-side.back-side {
+        transform: none;
+      }
+    }
+
+    .cards-about-section .card-side.front-side {
+      overflow: hidden;
+      background: transparent;
+      box-shadow: none;
+    }
+    .about-card-image-caption {
+      position: absolute;
+      inset: auto 0 0;
+      display: grid;
+      gap: .4rem;
+      padding: 3.5rem clamp(1rem, 5vw, 1.5rem) 1.25rem;
+      background: linear-gradient(to top, #0b1830 0%, rgb(11 24 48 / .92) 52%,
+        rgb(11 24 48 / .6) 78%, rgb(11 24 48 / 0) 100%);
+      color: #fff;
+      opacity: 0;
+    }
+    .about-story-section .story-halves {
+      align-items: center;
+    }
+    .about-story-section .image-wrap-story {
+      max-width: 34rem;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .video-stats .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: auto;
+      gap: clamp(.75rem, 2.5vw, 2rem);
+      max-width: 54rem;
+      margin-inline: auto;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      border-radius: var(--_🔘-radius---general--large);
+      background: rgb(11 35 86 / 80%);
+      text-align: center;
+    }
+    .video-stats .stat-item {
+      align-items: center;
+    }
+    @media (max-width: 767px) {
+      .video-stats .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .video-stats .stat-item, .video-stats .stat-count h3 { color: #fff; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
 
-<body>
+<body id="top" data-site-page="about">
   <div class="page-wrap">
-    <div class="master-navigation">
-      <div data-animation="default" class="navbar w-nav" data-easing2="ease" data-easing="ease" data-collapse="medium"
-        data-w-id="b37911c6-a26d-aee2-6377-d32fabf87afd" role="banner" data-no-scroll="1" data-duration="200"
-        data-doc-height="1">
-        <div class="nav-mobile-bg"></div>
-        <div class="nav-container"><a href="index.html" class="brand-nav w-nav-brand"><img
-              src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908c818b68ed7a637628a9e_Logo.svg"
-              loading="lazy" alt="Logo" class="logo-nav" /></a>
-          <nav role="navigation" class="nav-menu w-nav-menu">
-            <div class="nav-menu-inner">
-              <div data-hover="true" data-delay="0" class="nav-dropdown w-dropdown">
-                <div class="nav-dropdown-toggle w-dropdown-toggle">
-                  <div>About</div>
-                  <div class="icon-dropdown w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                      viewBox="0 0 12 12" fill="none">
-                      <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="var(--_❇️-icon---icon-stroke)"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                    </svg></div>
-                  <div class="icon-mobile-drodown">
-                    <div class="mobile-dropdown-line"></div>
-                    <div class="mobile-dropdown-line absolute"></div>
-                  </div>
-                </div>
-                <nav class="nav-dropdown-list w-dropdown-list">
-                  <div class="nav-inner-dropdown-list"><a href="about.html" aria-current="page"
-                      class="nav-dropdown-link w--current">Our Philosophy</a><a href="day-plan.html"
-                      class="nav-dropdown-link">Day Plan</a><a href="food.html" class="nav-dropdown-link">Food</a></div>
-                </nav>
-              </div><a href="programs.html" class="nav-link w-inline-block">
-                <div>Programs</div>
-              </a>
-              <div data-hover="true" data-delay="0" class="nav-dropdown w-dropdown">
-                <div class="nav-dropdown-toggle w-dropdown-toggle">
-                  <div>For Parents</div>
-                  <div class="icon-dropdown w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                      viewBox="0 0 12 12" fill="none">
-                      <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="var(--_❇️-icon---icon-stroke)"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                    </svg></div>
-                  <div class="icon-mobile-drodown">
-                    <div class="mobile-dropdown-line"></div>
-                    <div class="mobile-dropdown-line absolute"></div>
-                  </div>
-                </div>
-                <nav class="nav-dropdown-list w-dropdown-list">
-                  <div class="nav-inner-dropdown-list"><a href="contact-enrollment.html"
-                      class="nav-dropdown-link">Enrollment</a><a href="documents.html"
-                      class="nav-dropdown-link">Documents</a><a href="blog.html" class="nav-dropdown-link">News</a><a
-                      href="the-first-day-guide.html" class="nav-dropdown-link">The First Day Guide</a></div>
-                </nav>
-              </div><a href="gallery.html" class="nav-link w-inline-block">
-                <div>Gallery</div>
-              </a><a href="blog.html" class="nav-link w-inline-block">
-                <div>Blog</div>
-              </a>
-            </div>
-          </nav>
-          <div class="nav-right"><a href="contact-enrollment.html" button="" data-wf--cta-small--variant="primary"
-              class="cta-small w-inline-block">
-              <div class="button-text-mask button-2">
-                <div button-text="" class="button-text">Contact</div>
-              </div>
-              <div button-bg="" class="button-bg"></div>
-            </a>
-            <div class="menu-button w-nav-button">
-              <div class="menu-button-inner open">
-                <div class="icon-nav-menu w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                    viewBox="0 0 12 12" fill="none">
-                    <path d="M2 6L10 6M2 9H10M2 3L10 3" stroke="currentColor"
-                      stroke-width="var(--_❇️-icon---icon-stroke)" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></div>
-              </div>
-              <div class="menu-button-inner close">
-                <div class="icon-nav-menu w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                    viewBox="0 0 12 12" fill="none">
-                    <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="var(--_❇️-icon---icon-stroke)"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <section class="section hero-about-section">
+    <div data-site-component="navbar"></div>
+  <section class="section hero-about-section">
       <div class="w-layout-blockcontainer main-container w-container">
         <div data-w-id="08b8467a-59f4-e6db-fa61-45fb080a9539" style="opacity:0;filter:blur(10px)"
           class="headline-hero about">
           <div data-wf--tag--variant="lift" class="label-master">
-            <div class="label-small">Our Philosophy</div>
+            <div class="label-small">About HJMH Innovations</div>
           </div>
-          <h1>A place that sees your child</h1>
+          <h1>Built around quality. Driven by innovation.</h1>
+          <p>We help individuals, businesses and organisations turn ideas into professionally printed and branded materials.</p>
         </div>
       </div>
       <div class="hero-bg about w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto"
@@ -175,63 +221,63 @@
           class="marquee-images">
           <div class="single-marquee-images">
             <div class="image-wrap-about large"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790f31a5b4ea57d0eb8c_Marquee%20Image.webp"
-                loading="lazy" alt="Marquee Image" class="image-cover" /></div>
+                src="assets/images/service-digital-printing.webp"
+                loading="lazy" alt="Colourful printed postcards" class="image-cover" /></div>
             <div class="image-wrap-about"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790f9456018387a93bae_Marquee%20Image-1.webp"
-                loading="lazy" alt="Marquee Image-2" class="image-cover" /></div>
+                src="assets/images/service-large-format-printing.webp"
+                loading="lazy" alt="Freestanding roll-up banner" class="image-cover" /></div>
             <div class="image-wrap-about small"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff40d5143a601332fc0d_Gallery%20Image-6.webp"
-                loading="lazy" alt="Gallery Image-6" class="image-cover" /></div>
+                src="assets/images/service-corporate-stationery.webp"
+                loading="lazy" alt="Coordinated business stationery" class="image-cover" /></div>
             <div class="image-wrap-about"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff410f7b81f3c0d8bfb2_Program%20Image-2.webp"
-                loading="lazy" alt="Program Image-2" class="image-cover" /></div>
+                src="assets/images/service-signage.webp"
+                loading="lazy" alt="Projecting shopfront sign" class="image-cover" /></div>
             <div class="image-wrap-about small"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff405733ae30b7d5db70_Mission%20Image-1.webp"
-                loading="lazy" alt="Mission Image-1" class="image-cover" /></div>
+                src="assets/images/illustration-branded-merchandise.webp"
+                loading="lazy" alt="Branded gift box" class="image-cover" /></div>
             <div class="image-wrap-about large"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790fee716ad37ea9cab7_Marquee%20Image-2.webp"
-                loading="lazy" alt="Marquee Image-2" class="image-cover" /></div>
+                src="assets/images/service-promotional-materials.webp"
+                loading="lazy" alt="Printed brochures and flyers" class="image-cover" /></div>
           </div>
           <div class="single-marquee-images">
             <div class="image-wrap-about large"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790f31a5b4ea57d0eb8c_Marquee%20Image.webp"
-                loading="lazy" alt="Marquee Image" class="image-cover" /></div>
+                src="assets/images/service-digital-printing.webp"
+                loading="lazy" alt="Colourful printed postcards" class="image-cover" /></div>
             <div class="image-wrap-about"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790f9456018387a93bae_Marquee%20Image-1.webp"
-                loading="lazy" alt="Marquee Image-2" class="image-cover" /></div>
+                src="assets/images/service-large-format-printing.webp"
+                loading="lazy" alt="Freestanding roll-up banner" class="image-cover" /></div>
             <div class="image-wrap-about small"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff40d5143a601332fc0d_Gallery%20Image-6.webp"
-                loading="lazy" alt="Gallery Image-6" class="image-cover" /></div>
+                src="assets/images/service-corporate-stationery.webp"
+                loading="lazy" alt="Coordinated business stationery" class="image-cover" /></div>
             <div class="image-wrap-about"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff410f7b81f3c0d8bfb2_Program%20Image-2.webp"
-                loading="lazy" alt="Program Image-2" class="image-cover" /></div>
+                src="assets/images/service-signage.webp"
+                loading="lazy" alt="Projecting shopfront sign" class="image-cover" /></div>
             <div class="image-wrap-about small"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff405733ae30b7d5db70_Mission%20Image-1.webp"
-                loading="lazy" alt="Mission Image-1" class="image-cover" /></div>
+                src="assets/images/illustration-branded-merchandise.webp"
+                loading="lazy" alt="Branded gift box" class="image-cover" /></div>
             <div class="image-wrap-about large"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790fee716ad37ea9cab7_Marquee%20Image-2.webp"
-                loading="lazy" alt="Marquee Image-2" class="image-cover" /></div>
+                src="assets/images/service-promotional-materials.webp"
+                loading="lazy" alt="Printed brochures and flyers" class="image-cover" /></div>
           </div>
           <div class="single-marquee-images">
             <div class="image-wrap-about large"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790f31a5b4ea57d0eb8c_Marquee%20Image.webp"
-                loading="lazy" alt="Marquee Image" class="image-cover" /></div>
+                src="assets/images/service-digital-printing.webp"
+                loading="lazy" alt="Colourful printed postcards" class="image-cover" /></div>
             <div class="image-wrap-about"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790f9456018387a93bae_Marquee%20Image-1.webp"
-                loading="lazy" alt="Marquee Image-2" class="image-cover" /></div>
+                src="assets/images/service-large-format-printing.webp"
+                loading="lazy" alt="Freestanding roll-up banner" class="image-cover" /></div>
             <div class="image-wrap-about small"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff40d5143a601332fc0d_Gallery%20Image-6.webp"
-                loading="lazy" alt="Gallery Image-6" class="image-cover" /></div>
+                src="assets/images/service-corporate-stationery.webp"
+                loading="lazy" alt="Coordinated business stationery" class="image-cover" /></div>
             <div class="image-wrap-about"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff410f7b81f3c0d8bfb2_Program%20Image-2.webp"
-                loading="lazy" alt="Program Image-2" class="image-cover" /></div>
+                src="assets/images/service-signage.webp"
+                loading="lazy" alt="Projecting shopfront sign" class="image-cover" /></div>
             <div class="image-wrap-about small"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff405733ae30b7d5db70_Mission%20Image-1.webp"
-                loading="lazy" alt="Mission Image-1" class="image-cover" /></div>
+                src="assets/images/illustration-branded-merchandise.webp"
+                loading="lazy" alt="Branded gift box" class="image-cover" /></div>
             <div class="image-wrap-about large"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c790fee716ad37ea9cab7_Marquee%20Image-2.webp"
-                loading="lazy" alt="Marquee Image-2" class="image-cover" /></div>
+                src="assets/images/service-promotional-materials.webp"
+                loading="lazy" alt="Printed brochures and flyers" class="image-cover" /></div>
           </div>
         </div>
       </div>
@@ -239,38 +285,38 @@
     <section class="section about-description-section">
       <div class="w-layout-blockcontainer main-container w-container">
         <div class="master-about-description">
-          <div class="label-large">Gentle by design. Curious by nature.</div>
+          <div class="label-large">Our Mission &amp; Vision</div>
           <div class="text-wrap-about-description">
             <h2 class="no-margins">Our mission</h2>
             <div class="image-wrap-about-description"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff4020c462c71c21c3df_Gallery%20Image-2.webp"
-                loading="lazy" alt="Gallery Image-2" class="image-cover" /></div>
+                src="assets/images/service-corporate-stationery.webp"
+                loading="lazy" alt="Coordinated business stationery" class="image-cover" /></div>
             <h2 class="no-margins">is</h2>
-            <h2 class="no-margins">simple</h2>
             <h2 class="no-margins">to</h2>
-            <h2 class="no-margins">nurture</h2>
-            <h2 class="no-margins">children</h2>
-            <h2 class="no-margins">with</h2>
-            <h2 class="no-margins">care,</h2>
-            <h2 class="no-margins">not</h2>
-            <h2 class="no-margins">pressure.</h2>
-            <h2 class="no-margins">That&#x27;s</h2>
-            <h2 class="no-margins">why</h2>
-            <h2 class="no-margins">our</h2>
-            <h2 class="no-margins">days</h2>
-            <h2 class="no-margins">are</h2>
-            <h2 class="no-margins">full</h2>
-            <div class="image-wrap-about-description"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff405733ae30b7d5db70_Mission%20Image-1.webp"
-                loading="lazy" alt="Mission Image-1" class="image-cover" /></div>
+            <h2 class="no-margins">help</h2>
+            <h2 class="no-margins">businesses</h2>
             <h2 class="no-margins">of</h2>
-            <h2 class="no-margins">laughter,</h2>
-            <h2 class="no-margins">curiosity,</h2>
-            <h2 class="no-margins">and</h2>
-            <h2 class="no-margins">calm</h2>
-            <h2 class="no-margins">-</h2>
-            <h2 class="no-margins">not</h2>
-            <h2 class="no-margins">pressure.</h2>
+            <h2 class="no-margins">every</h2>
+            <h2 class="no-margins">size</h2>
+            <h2 class="no-margins">meet</h2>
+            <h2 class="no-margins">their</h2>
+            <h2 class="no-margins">printing</h2>
+            <h2 class="no-margins">needs</h2>
+            <h2 class="no-margins">with</h2>
+            <h2 class="no-margins">reliable</h2>
+            <h2 class="no-margins">service.</h2>
+            <h2 class="no-margins">Our vision</h2>
+            <div class="image-wrap-about-description"><img
+                src="assets/images/illustration-branded-merchandise.webp"
+                loading="lazy" alt="Branded gift box" class="image-cover" /></div>
+            <h2 class="no-margins">is</h2>
+            <h2 class="no-margins">to</h2>
+            <h2 class="no-margins">advance</h2>
+            <h2 class="no-margins">print</h2>
+            <h2 class="no-margins">production</h2>
+            <h2 class="no-margins">across</h2>
+            <h2 class="no-margins">Nigeria</h2>
+            <h2 class="no-margins">and beyond.</h2>
           </div>
         </div>
       </div>
@@ -278,39 +324,36 @@
     <section class="section cards-about-section">
       <div class="w-layout-blockcontainer main-container w-container">
         <div class="master-cards">
-          <div data-w-id="1441cc81-c7ef-3224-69b5-6ecc63cdddcf" class="card-component left">
+          <div class="card-component left">
             <div flip-card="" class="card-wrapper">
               <div class="card-side front-side mint"><img
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c9fd0b342dbafe7f54317_Card-2.svg"
-                  loading="lazy" alt="Feature Icon" class="image-cover" /></div>
+                  src="assets/images/service-digital-printing.webp"
+                  loading="lazy" alt="Colourful printed postcards" class="image-cover" /></div>
               <div class="card-side back-side mint">
-                <div class="text-h5">Curiosity over perfection</div>
-                <div>We promote exploration over competition. Every question and discovery boosts children&#x27;s
-                  confidence and joy in learning.</div>
+                <div class="text-h5">Quality &amp; Reliability</div>
+                <div>We pay attention to colour, finish and detail, whether you need a single copy or a full production run.</div>
               </div>
             </div>
           </div>
-          <div data-w-id="7edd581b-99e9-ea5d-8584-758d533ebcf5" class="card-component middle">
+          <div class="card-component middle">
             <div flip-card="" class="card-wrapper">
               <div class="card-side front-side"><img
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c9fd0479b17a782f8558f_Card.svg"
-                  loading="lazy" alt="Feature Icon" class="image-cover" /></div>
+                  src="assets/images/service-corporate-stationery.webp"
+                  loading="lazy" alt="Coordinated business stationery" class="image-cover" /></div>
               <div class="card-side back-side">
-                <div class="text-h5">Connection with nature</div>
-                <div>Outdoor time is essential. Through gardens and seasons, children learn to appreciate and care for
-                  their environment.</div>
+                <div class="text-h5">Innovation</div>
+                <div>We aim to adopt new print technologies and production methods that help customers achieve the finish, format and scale they need.</div>
               </div>
             </div>
           </div>
-          <div data-w-id="b4339403-74bf-5d1c-38f2-ee74acef65f4" class="card-component right">
+          <div class="card-component right">
             <div flip-card="" class="card-wrapper">
               <div class="card-side front-side peach"><img
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/690c9fd06bd847d9a92fdc72_Card-1.svg"
-                  loading="lazy" alt="Feature Icon" class="image-cover" /></div>
+                  src="assets/images/service-promotional-materials.webp"
+                  loading="lazy" alt="Printed brochures and flyers" class="image-cover" /></div>
               <div class="card-side back-side peach">
-                <div class="text-h5">Warm relationships</div>
-                <div>Small groups ensure every child feels valued. We foster trust and empathy through gentle guidance.
-                </div>
+                <div class="text-h5">Customer Focus</div>
+                <div>We start by understanding how your materials will be used, then help you choose practical options for the job.</div>
               </div>
             </div>
           </div>
@@ -328,112 +371,45 @@
             </defs>
 
             <!-- Beige band -->
-            <use href="#curve-path" stroke="var(--_🎨-color--base---color-lilac--light-100)" stroke-width="105"
+            <use href="#curve-path" stroke="#f09e04" stroke-width="105"
               fill="none" />
 
-            <!-- Curved text holder (content injected by JS) -->
+            <!-- Curved service and value labels -->
             <text font-size="40" font-weight="600" letter-spacing="0.04em" fill="#262626" dominant-baseline="middle">
-              <textPath id="curved-text" href="#curve-path" startOffset="50%" text-anchor="middle">
-              </textPath>
+              <textPath id="curved-text" href="#curve-path" startOffset="50%" text-anchor="middle">Printing · Production · Branding</textPath>
             </text>
           </svg></div>
-        <div class="stats-track-code w-embed w-script">
-          <script>
-            window.Webflow = window.Webflow || [];
-            window.Webflow.push(function() {
-              const src = document.querySelector('[data-curve-text-source="hero-band"]');
-              const textPath = document.querySelector('#curved-text');
-              const textElem = textPath ? textPath.closest('text') : null;
-
-              // Basic safety checks
-              if (!src || !textPath) return;
-              if (typeof gsap === 'undefined') {
-                console.warn('GSAP not found on this page.');
-                return;
-              }
-
-              // Build marquee text
-              const base = src.textContent.trim();
-              if (!base) return;
-
-              const full = (base + '   ' + base + '   ' + base + '   ' + base + '   ');
-              textPath.textContent = full;
-
-              // --- Safari-only vertical tweak (Y-axis) ---
-              const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-              if (isSafari && textElem) {
-                // Safari handles dominant-baseline differently – use "central"
-                textElem.setAttribute('dominant-baseline', 'central');
-
-                // Nudge the text up/down ONLY on Y (adjust the 6 if you need more/less)
-                const currentDy = parseFloat(textElem.getAttribute('dy') || '0');
-                textElem.setAttribute('dy', String(currentDy + 6));
-              }
-              // --- end Safari tweak ---
-
-              // Your original GSAP animation (unchanged)
-              gsap.fromTo(textPath, {
-                attr: {
-                  startOffset: '50%'
-                }
-              }, {
-                attr: {
-                  startOffset: '-150%'
-                },
-                duration: 18,
-                repeat: -1,
-                ease: 'none'
-              });
-            });
-          </script>
-        </div>
-        <div data-curve-text-source="hero-band" class="curve-text-source">We slow down the pace of the city to create
-          space for curiosity, kindness, and calm discovery.</div>
+        <div data-curve-text-source="hero-band" class="curve-text-source">Printing · Production · Branding · Quality · Precision · Reliability · Innovation · Craftsmanship ·</div>
       </div>
-      <div
-        data-poster-url="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F690cbd061da09757a48d63b5_output%28compress-video-onlinecom%29-poster-00001.jpg"
-        data-video-urls="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F690cbd061da09757a48d63b5_output%28compress-video-onlinecom%29-transcode.mp4,https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F690cbd061da09757a48d63b5_output%28compress-video-onlinecom%29-transcode.webm"
-        data-autoplay="true" data-loop="true" data-wf-ignore="true"
-        class="video-stats w-background-video w-background-video-atom"><video
-          id="b2e4ec53-ebc4-84a0-cc48-becd72321818-video" autoplay="" loop=""
-          style="background-image:url(&quot;https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F690cbd061da09757a48d63b5_output%28compress-video-onlinecom%29-poster-00001.jpg&quot;)"
-          muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
-          <source
-            src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F690cbd061da09757a48d63b5_output%28compress-video-onlinecom%29-transcode.mp4"
-            data-wf-ignore="true" />
-          <source
-            src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F690cbd061da09757a48d63b5_output%28compress-video-onlinecom%29-transcode.webm"
-            data-wf-ignore="true" />
-        </video>
+      <div data-wf-ignore="true"
+        class="video-stats"><img class="hjmh-about-backdrop" src="assets/images/about-print-studio.webp" alt="" loading="lazy" />
         <div class="w-layout-blockcontainer main-container w-container">
           <div class="master-stats">
             <div class="w-layout-grid stats-grid">
               <div class="stat-item">
                 <div class="stat-count">
-                  <h3 data-countup="120" class="text-h2 no-margins">120</h3>
-                  <h3 class="text-h2 no-margins">+</h3>
+                  <h3 data-countup="6" class="text-h2 no-margins">6</h3>
+
                 </div>
-                <div>Meals served weekly</div>
+                <div>Core services</div>
               </div>
               <div class="stat-item">
                 <div class="stat-count">
-                  <h3 data-countup="0" class="text-h2 no-margins">0</h3>
-                  <h3 class="text-h2 no-margins">%</h3>
+                  <h3 class="text-h2 no-margins"><span data-countup="90">90</span>+</h3>
                 </div>
-                <div>Salt, sugar, or stress</div>
+                <div>Clients served and counting</div>
               </div>
               <div class="stat-item">
                 <div class="stat-count">
-                  <h3 data-countup="100" class="text-h2 no-margins">100</h3>
-                  <h3 class="text-h2 no-margins">%</h3>
+                  <h3 data-countup="3" class="text-h2 no-margins">3</h3>
                 </div>
-                <div>Good kid vibes</div>
+                <div>Stationery products</div>
               </div>
               <div class="stat-item">
                 <div class="stat-count">
-                  <h3 data-countup="12" class="text-h2 no-margins">12</h3>
+                  <h3 data-countup="3" class="text-h2 no-margins">3</h3>
                 </div>
-                <div>Cozy classrooms filled with wonder</div>
+                <div>Signage applications</div>
               </div>
             </div>
           </div>
@@ -443,19 +419,19 @@
     </section>
     <section class="section about-story-section">
       <div class="w-layout-blockcontainer main-container w-container">
-        <div class="headline-about-story">
-          <h2 class="no-margins">We don’t measure growth by numbers</h2>
-        </div>
-        <div class="w-layout-grid story-halves">
-          <div class="image-wrap-story"><img
-              src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff41b7f95aa735f32254_Growth.webp"
-              loading="lazy" alt="Growth" class="image-cover" /></div>
-          <div>At Bobolobo, we believe that early years are not a race to the next milestone — they’re a rhythm to be
-            felt, not rushed.<br /><br />We see childhood as a time to grow roots, not just reach heights. A time for
-            muddy hands, curious questions, long looks out the window, and laughter that fills every corner of the
-            room.<br /><br /><br /><br />Here, play is not a break from learning — it is learning.<br /><br />Every day,
-            we guide children through gentle rhythms of exploration, rest, and connection. We nurture emotional
-            awareness, empathy, and confidence through small group play, creative expression, and time spent outdoors.
+        <div class="about-story-layout">
+          <div class="headline-about-story">
+            <h2 class="no-margins">Your partner in printing, production and branding.</h2>
+          </div>
+          <div class="w-layout-grid story-halves">
+            <div class="image-wrap-story"><img
+                src="assets/images/about-branding-materials.webp"
+                loading="lazy" alt="Hands arranging printed business cards, brochures and label sheets" class="image-cover" /></div>
+            <div>
+              <p>HJMH Innovations Limited is a printing, production and branding company based in Mabushi, Abuja. We serve individuals, small and medium-sized businesses, corporate organisations, government agencies and clients with large-scale requirements.</p>
+              <p>Our six services cover digital printing, large-format printing, corporate stationery, signage, branded merchandise and promotional materials. We help customers produce everything from single copies and business cards to campaign materials, exhibition displays and bulk orders.</p>
+              <p>We aim to build specialised production departments, adopt global printing technologies and standards, and serve customers across Nigeria and beyond.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -464,7 +440,7 @@
       <div class="w-layout-blockcontainer main-container w-container">
         <div class="master-testimonial">
           <div class="testimonial-single-top-tile">
-            <div data-w-id="518f59b0-7ce8-44c2-662b-fc18687defc2" style="opacity:0" class="stars-tile">
+            <div data-w-id="518f59b0-7ce8-44c2-662b-fc18687defc2" style="opacity:0" class="stars-tile" hidden>
               <div class="star w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
                   viewBox="0 0 20 20" fill="none">
                   <path
@@ -496,19 +472,22 @@
                     fill="currentColor" />
                 </svg></div>
             </div>
-            <h2 p-scroll="" data-w-id="518f59b0-7ce8-44c2-662b-fc18687defc8" style="opacity:0" class="no-margins">
-              &quot;I can&#x27;t express enough how wonderful this kindergarten is! They genuinely care for the kids,
-              fostering a warm and supportive atmosphere that allows them to thrive and explore their potential.&quot;
-            </h2>
+            <!-- Draft testimonial for Mr Shehu's approval before publication. -->
+            <blockquote p-scroll="" data-w-id="518f59b0-7ce8-44c2-662b-fc18687defc8" style="opacity:0"
+              class="text-h5 no-margins">
+              “From several banners and flyers to our menus, HJMH Innovations has delivered quality print work for
+              Dabang Foods. The team is professional and attentive. For our fast-food business in Abuja, they’re the
+              best in printing.”
+            </blockquote>
           </div>
           <div data-w-id="518f59b0-7ce8-44c2-662b-fc18687defca" style="opacity:0" class="testimonial-bottom-tile">
             <div class="image-wrap-testimonial"><img loading="lazy"
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff3f6e3eca360fc2df90_Emily.webp"
-                alt="Smiling man and woman standing side by side against a green background, both wearing black tops."
+                src="assets/images/dabang.png"
+                alt="Dabang Foods logo"
                 class="image-cover" /></div>
             <div class="text-wrap-testimonial-author">
-              <div class="text-body-bold">Emily R.</div>
-              <div class="text-small tone-medium">Parent of Emily</div>
+              <div class="text-body-bold">Mr Shehu</div>
+              <div class="text-small tone-medium">Founder, Dabang Foods · Abuja</div>
             </div>
           </div>
         </div>
@@ -524,74 +503,74 @@
       <div class="w-layout-blockcontainer main-container w-container">
         <div class="headine-team">
           <div class="heading-team">
-            <h2 class="no-margins">Meet the team behind Bobolobo</h2>
+            <h2 class="no-margins">Who We Serve</h2>
           </div>
           <div class="subtext-team">
-            <div>Our educators guide children with empathy, patience, and joy — turning every day into a chance to grow.
+            <div>We match print and branding options to the purpose and scale of each project.
             </div>
           </div>
         </div>
         <div class="w-layout-grid team-grid">
-          <div class="card-team">
+          <div class="card-team" tabindex="0">
             <div class="image-wrap-team"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff406525d26d8c8714e6_Team%20Image.webp"
-                loading="lazy" alt="Team Image" class="image-cover" /></div>
+                src="assets/images/audience-individuals.webp" width="553" height="693"
+                loading="lazy" alt="An individual holding a printed greeting card" class="image-cover" /></div>
             <div class="text-wrap-team-card">
               <div class="name-wrap-team-card">
-                <div class="label-large tone-subtle">Founder &amp; Lead Educator</div>
-                <div class="text-h5">Emma</div>
+                <div class="label-large tone-subtle">Personal Projects</div>
+                <div class="text-h5">Individuals</div>
               </div>
-              <div class="team-text-mask">
-                <div class="team-text-description">
-                  <div>Believes that calm guidance helps children feel free to explore.</div>
+              <div class="team-card-description">
+                <div>
+                  <div>Prints, gifts and materials for special occasions.</div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="card-team second">
+          <div class="card-team second" tabindex="0">
             <div class="image-wrap-team"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff40206defff922faa7c_Team%20Image-1.webp"
-                loading="lazy" alt="Team Image" class="image-cover" /></div>
+                src="assets/images/audience-small-businesses.webp" width="553" height="693"
+                loading="lazy" alt="A small business owner at a shop counter" class="image-cover" /></div>
             <div class="text-wrap-team-card">
               <div class="name-wrap-team-card">
-                <div class="label-large tone-subtle">program director</div>
-                <div class="text-h5">Leo</div>
+                <div class="label-large tone-subtle">Business Essentials</div>
+                <div class="text-h5">Small Businesses</div>
               </div>
-              <div class="team-text-mask">
-                <div class="team-text-description">
-                  <div>Brings curiosity and creativity into every classroom moment.</div>
+              <div class="team-card-description">
+                <div>
+                  <div>Stationery, signage and promotional materials for growing brands.</div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="card-team third">
+          <div class="card-team third" tabindex="0">
             <div class="image-wrap-team"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff4084e27ccf3d97b61e_Team%20Image-2.webp"
-                loading="lazy" alt="Team Image" class="image-cover" /></div>
+                src="assets/images/audience-organisations.webp" width="553" height="693"
+                loading="lazy" alt="Three colleagues reviewing a printed presentation" class="image-cover" /></div>
             <div class="text-wrap-team-card">
               <div class="name-wrap-team-card">
-                <div class="label-large tone-subtle">Early Childhood Teacher</div>
-                <div class="text-h5">Mia</div>
+                <div class="label-large tone-subtle">Professional Communications</div>
+                <div class="text-h5">Organisations</div>
               </div>
-              <div class="team-text-mask">
-                <div class="team-text-description">
-                  <div>She enjoys transforming her daily strolls into insightful lessons about nature.</div>
+              <div class="team-card-description">
+                <div>
+                  <div>Branded materials for companies, government agencies and public programmes.</div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="card-team fourth">
+          <div class="card-team fourth" tabindex="0">
             <div class="image-wrap-team"><img
-                src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6909ff40fee99531004c7c1e_Team%20Image-3.webp"
-                loading="lazy" alt="Team Image" class="image-cover" /></div>
+                src="assets/images/audience-large-scale-clients.webp" width="553" height="693"
+                loading="lazy" alt="A warehouse worker beside palletised cartons" class="image-cover" /></div>
             <div class="text-wrap-team-card">
               <div class="name-wrap-team-card">
-                <div class="label-large tone-subtle">assistant educator</div>
-                <div class="text-h5">Sarah</div>
+                <div class="label-large tone-subtle">Bulk Production</div>
+                <div class="text-h5">Large-scale Clients</div>
               </div>
-              <div class="team-text-mask">
-                <div class="team-text-description">
-                  <div>Finds joy in small discoveries and shared laughter.</div>
+              <div class="team-card-description">
+                <div>
+                  <div>Print and branding support for campaigns, events and large orders.</div>
                 </div>
               </div>
             </div>
@@ -599,7 +578,7 @@
         </div>
       </div>
     </section>
-    <div class="sales-cta-master">
+    <div class="sales-cta-master" hidden inert>
       <div class="master-sales-pages">
         <div class="sales-menu">
           <div class="w-layout-grid grid-sales"><a href="index.html" class="sales-card w-inline-block">
@@ -761,152 +740,11 @@
         </div>
       </div>
     </div>
-    <section class="footer">
-      <div class="master-footer">
-        <div
-          data-poster-url="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F6909d48ba1b8a138d9111aad_Kindergarten-poster-00001.jpg"
-          data-video-urls="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F6909d48ba1b8a138d9111aad_Kindergarten-transcode.mp4,https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F6909d48ba1b8a138d9111aad_Kindergarten-transcode.webm"
-          data-autoplay="true" data-loop="true" data-wf-ignore="true"
-          class="video-cta w-background-video w-background-video-atom"><video
-            id="2f148b36-232e-a5a5-9e65-cbf77a4af9e6-video" autoplay="" loop=""
-            style="background-image:url(&quot;https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F6909d48ba1b8a138d9111aad_Kindergarten-poster-00001.jpg&quot;)"
-            muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
-            <source
-              src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F6909d48ba1b8a138d9111aad_Kindergarten-transcode.mp4"
-              data-wf-ignore="true" />
-            <source
-              src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125%2F6909d48ba1b8a138d9111aad_Kindergarten-transcode.webm"
-              data-wf-ignore="true" />
-          </video>
-          <div class="content-cta">
-            <h2 class="no-margins">Ready when the crayons are</h2>
-            <div class="button-wrap-cta"><a href="contact-enrollment.html" button="" data-wf--cta-main--variant="primary"
-                class="cta-main w-inline-block">
-                <div class="button-text-mask">
-                  <div button-text="" class="button-text">Sign up your baby</div>
-                </div>
-                <div class="button-icon-wrap right">
-                  <div button-icon-right="" class="icon-button w-embed"><svg xmlns="http://www.w3.org/2000/svg"
-                      width="100%" height="100%" viewBox="0 0 12 12" fill="none">
-                      <path d="M2.5 6H9.5M9.5 6L6 2.5M9.5 6L6 9.5" stroke="currentColor"
-                        stroke-width="var(--_❇️-icon---icon-stroke)" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg></div>
-                  <div button-icon-right="" class="icon-button w-embed"><svg xmlns="http://www.w3.org/2000/svg"
-                      width="100%" height="100%" viewBox="0 0 12 12" fill="none">
-                      <path d="M2.5 6H9.5M9.5 6L6 2.5M9.5 6L6 9.5" stroke="currentColor"
-                        stroke-width="var(--_❇️-icon---icon-stroke)" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg></div>
-                </div>
-                <div button-bg="" class="button-bg"></div>
-              </a><a href="https://app.byq.supply/templates/bobolobo?webflow-template=true" button=""
-                data-wf--cta-main--variant="secondary" target="_blank"
-                class="cta-main w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f w-inline-block">
-                <div class="button-text-mask">
-                  <div button-text="" class="button-text w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f">Buy Template
-                  </div>
-                </div>
-                <div button-bg="" class="button-bg w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f"></div>
-              </a></div>
-          </div>
-          <div class="overlay-cta"></div>
-        </div>
-        <div class="content-footer">
-          <div class="w-layout-grid footer-halves">
-            <div id="w-node-_9c9173af-3c5f-09d4-f6b3-ea9aa4ceb7fc-d0446e59" class="footer-left">
-              <div class="footer-top-tile">
-                <div class="label-small tone-medium">contact</div>
-                <div class="footer-left-text">
-                  <div class="footer-text-tile">
-                    <div>Bobolobo Nursery<br />77 Maple Street, Brooklyn, <br />New York 11215</div>
-                    <div class="text-small tone-medium">(Right next to the three playgrounds)</div>
-                  </div>
-                  <div class="footer-text-tile">
-                    <div class="tone-strong"><a href="tel:+1(212)555-0625" class="tone-strong">+1 (212) 555-0625</a>
-                    </div>
-                    <div class="text-small tone-medium">(Press 2 for giggles)</div>
-                  </div>
-                  <div class="footer-text-tile">
-                    <div><a href="https://hello@nothingtemplate.io" target="_blank"
-                        class="tone-strong">hello@bobolobo.co</a></div>
-                    <div class="text-small tone-medium">(We read crayons too)</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div id="w-node-_9c9173af-3c5f-09d4-f6b3-ea9aa4ceb81d-d0446e59" class="footer-right">
-              <div class="footer-columns">
-                <div id="w-node-_9c9173af-3c5f-09d4-f6b3-ea9aa4ceb81f-d0446e59" class="footer-column">
-                  <div class="label-small tone-medium">about</div>
-                  <div class="footer-links-column"><a href="about.html" aria-current="page"
-                      class="footer-link w--current">Our Philosophy</a><a href="day-plan.html" class="footer-link">Day
-                      Plan</a><a href="food.html" class="footer-link">Food</a><a href="gallery.html"
-                      class="footer-link">Gallery</a><a href="blog.html" class="footer-link">Blog</a><a href="programs.html"
-                      class="footer-link">Programs</a></div>
-                </div>
-                <div class="footer-column no-borders">
-                  <div class="label-small tone-medium">for parents</div>
-                  <div class="footer-links-column"><a href="contact-enrollment.html" class="footer-link">Enrollment</a><a
-                      href="documents.html" class="footer-link">Documents</a><a href="blog.html" class="footer-link">News</a><a
-                      href="the-first-day-guide.html" class="footer-link">The First Day Guide</a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="w-layout-grid footer-halves">
-            <div class="footer-brand-wrap"><a href="index.html" class="brand-footer w-inline-block"><img loading="lazy"
-                  src="https://cdn.prod.website-files.com/69088e9cbe595647126a3125/6908c818b68ed7a637628a9e_Logo.svg"
-                  alt="Logo" class="logo-footer" /></a>
-              <div class="footer-legal-column"><a href="template-changelog.html" class="footer-legal-link">Changelog</a><a
-                  href="template-style-guide.html" class="footer-legal-link">Style Guide</a><a href="404.html"
-                  class="footer-legal-link">404</a><a href="401.html" class="footer-legal-link">Password</a></div>
-            </div>
-            <div class="footer-bottom-right">
-              <div class="footer-social-wrap"><a href="https://instagram.com" target="_blank"
-                  class="social-link w-inline-block">
-                  <div class="icon-social w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                      viewBox="0 0 12 12" fill="none">
-                      <g clip-path="url(#clip0_38256_1314)">
-                        <path
-                          d="M5.99984 2.91916C4.29844 2.91916 2.91891 4.29895 2.91891 6.00032C2.91891 7.70205 4.29844 9.08125 5.99984 9.08125C7.70156 9.08125 9.08133 7.70205 9.08133 6.00032C9.08133 4.29895 7.70156 2.91916 5.99984 2.91916ZM5.99984 8.00039C4.89546 8.00039 3.99977 7.10498 3.99977 6.00032C3.99977 4.89569 4.89544 4.00028 5.99984 4.00028C7.10447 4.00028 8.00013 4.89569 8.00013 6.00032C8.00013 7.10496 7.10447 8.00039 5.99984 8.00039ZM9.92283 2.79759C9.92283 3.1949 9.6004 3.51733 9.20283 3.51733C8.80528 3.51733 8.48283 3.1949 8.48283 2.79759C8.48283 2.40011 8.80526 2.07759 9.20283 2.07759C9.6004 2.07759 9.92283 2.40011 9.92283 2.79759ZM11.685 2.07021C11.5316 1.67547 11.3265 1.34102 10.9931 1.00741C10.3206 0.334402 9.4005 0.0785586 8.47397 0.0366055C7.83389 0.00702734 7.62956 0.000488281 5.99984 0.000488281C4.37067 0.000488281 4.16634 0.00702734 3.52627 0.0366055C2.59751 0.0786523 1.67845 0.33609 1.00718 1.00739C0.333281 1.68129 0.0786328 2.59856 0.0360234 3.52675C0.00686719 4.16683 0 4.37093 0 6.00032C0 7.62975 0.00686719 7.83414 0.0360234 8.47448C0.0788203 9.40591 0.333023 10.3197 1.00713 10.9933C1.68115 11.6668 2.59814 11.9219 3.52627 11.9644C4.16634 11.9936 4.37067 12.0002 5.99984 12.0002C7.62959 12.0002 7.83391 11.9936 8.47399 11.9644C9.40427 11.9218 10.3204 11.6665 10.9931 10.9933C11.6653 10.3206 11.9218 9.40061 11.9639 8.47446C11.9931 7.83414 12 7.62972 12 6.0003C12 4.37088 11.9931 4.16681 11.9639 3.52673C11.9349 2.88794 11.8334 2.45196 11.685 2.07021ZM10.8839 8.42486C10.8542 9.07654 10.7028 9.7544 10.2287 10.2292C9.74824 10.7102 9.08046 10.8545 8.4247 10.8844C7.79184 10.9131 7.60233 10.9194 5.99984 10.9194C4.39793 10.9194 4.20841 10.9131 3.57551 10.8844C2.91809 10.8544 2.25136 10.7077 1.77134 10.2292C1.2927 9.75213 1.14539 9.07612 1.11607 8.42484C1.08741 7.79231 1.08113 7.60256 1.08113 6.0003C1.08113 4.39839 1.08743 4.20864 1.11607 3.57574C1.1453 2.92706 1.29963 2.24423 1.77124 1.77182C2.24941 1.29286 2.92308 1.1463 3.57555 1.11654C4.20841 1.08764 4.39793 1.08159 5.99984 1.08159C7.60209 1.08159 7.79184 1.08764 8.42473 1.11654C9.08177 1.14651 9.7496 1.29257 10.2286 1.77173C10.7078 2.25112 10.8541 2.92225 10.8839 3.57578C10.9129 4.20864 10.9192 4.39839 10.9192 6.00032C10.9191 7.60258 10.9129 7.79233 10.8839 8.42486Z"
-                          fill="currentColor" />
-                      </g>
-                      <defs>
-                        <clipPath id="clip0_38256_1314">
-                          <rect width="12" height="12" fill="white" />
-                        </clipPath>
-                      </defs>
-                    </svg></div>
-                </a><a href="https://linkedin.com" target="_blank" class="social-link w-inline-block">
-                  <div class="icon-social w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                      viewBox="0 0 12 12" fill="none">
-                      <path
-                        d="M12 6C12 8.99439 9.80295 11.4769 6.93502 11.9273V7.74568H8.32936L8.59467 6.0159H6.93502V4.89341C6.93502 4.42006 7.1669 3.95886 7.91024 3.95886H8.6648V2.48621C8.6648 2.48621 7.9799 2.36933 7.32515 2.36933C5.95839 2.36933 5.06498 3.19776 5.06498 4.69752V6.0159H3.54558V7.74568H5.06498V11.9273C2.19752 11.4764 0 8.99416 0 6C0 2.6863 2.6863 0 6 0C9.3137 0 12 2.6863 12 6Z"
-                        fill="currentColor" />
-                    </svg></div>
-                </a><a href="https://facebook.com" target="_blank" class="social-link w-inline-block">
-                  <div class="icon-social w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                      viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M18.7225 8.22199C16.9396 8.22199 15.2873 7.6516 13.9388 6.68363V13.6713C13.9388 17.161 11.0997 20 7.61 20C6.26141 20 5.01102 19.5746 3.98305 18.853C2.35098 17.7072 1.28125 15.8124 1.28125 13.6713C1.28125 10.1815 4.12027 7.34238 7.61 7.34238C7.89961 7.34238 8.18348 7.36621 8.46285 7.40422V8.21871V10.9145C8.19289 10.8299 7.9075 10.7808 7.61 10.7808C6.01633 10.7808 4.71965 12.0775 4.71965 13.6713C4.71965 14.7811 5.34926 15.7454 6.26926 16.2295C6.67039 16.4406 7.12609 16.5616 7.61 16.5616C9.16695 16.5616 10.437 15.3231 10.4948 13.78L10.5004 0H13.9388C13.9388 0.298086 13.9675 0.589375 14.0199 0.872461C14.2625 2.18258 15.04 3.30652 16.1174 4.00891C16.8676 4.49809 17.762 4.78359 18.7224 4.78359L18.7225 8.22199Z"
-                        fill="currentColor" />
-                    </svg></div>
-                </a><a href="https://facebook.com" target="_blank" class="social-link w-inline-block">
-                  <div class="icon-social w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
-                      viewBox="0 0 20 15" fill="none">
-                      <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M10 0C10 0 16.2538 -4.96209e-05 17.8137 0.420532C18.6742 0.652053 19.3519 1.33424 19.5819 2.20032C19.998 3.76342 20 7.01739 20 7.04529C20 7.04529 19.9998 10.321 19.5819 11.8909C19.3518 12.7568 18.6741 13.4385 17.8137 13.67C16.2539 14.0907 10 14.0912 10 14.0912C10 14.0912 3.74608 14.0907 2.18628 13.67C1.32586 13.4385 0.648159 12.7568 0.418091 11.8909C0.000161119 10.321 0 7.04529 0 7.04529C7.66531e-06 7.01739 0.00195481 3.76342 0.418091 2.20032C0.6481 1.33424 1.32578 0.652013 2.18628 0.420532C3.74623 -4.96581e-05 10 0 10 0ZM7.95471 10.0195L13.1818 7.04529L7.95471 4.07166V10.0195Z"
-                        fill="currentColor" />
-                    </svg></div>
-                </a></div>
-              <div class="text-small tone-medium">© Built during nap time by <a href="https://www.byq.studio/"
-                  target="_blank" class="text-underline tone-medium">BYQ Studio</a></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div data-site-component="closing"></div>
+    <div data-site-component="footer"></div>
+
   </div>
-  <div class="ultra-master">
+  <div class="ultra-master" hidden inert>
     <div class="ultra-pop_master">
       <div class="w-layout-grid ultra-pop_grid">
         <div id="w-node-_92b9bb03-8db1-16b0-0fcf-6fbe1cf9f5c4-1cf9f5b2" class="ultra-pop_left"><img loading="lazy"
@@ -1006,46 +844,6 @@
     </div>
     <div data-w-id="92b9bb03-8db1-16b0-0fcf-6fbe1cf9f602" class="ultra-pop_overlay"></div>
   </div>
-  <script type="text/javascript">
-    gsap.registerPlugin(MotionPathPlugin, MotionPathHelper, DrawSVGPlugin, ScrollTrigger, SplitText);
-  </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      gsap.registerPlugin(ScrollTrigger);
-
-      // Select all elements with the countup attribute
-      const counters = document.querySelectorAll("[data-countup]");
-
-      counters.forEach((el) => {
-        const target = parseFloat(el.getAttribute("data-countup")) || 0;
-        const duration = parseFloat(el.getAttribute("data-duration")) || 2;
-
-        // Create a ScrollTrigger for each counter
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 80%", // triggers when element enters viewport
-          once: true,
-          onEnter: () => {
-            gsap.fromTo(
-              el, {
-                innerText: 0
-              }, {
-                innerText: target,
-                duration: duration,
-                ease: "power1.out",
-                snap: {
-                  innerText: 1
-                },
-                onUpdate: function() {
-                  el.textContent = Math.floor(this.targets()[0].innerText);
-                }
-              }
-            );
-          }
-        });
-      });
-    });
-  </script>
   <script src="assets/js/jquery.min.js" type="text/javascript"></script>
   <script src="assets/js/webflow-1.js" type="text/javascript"></script>
   <script src="assets/js/webflow-2.js" type="text/javascript"></script>
@@ -1057,6 +855,7 @@
   <script src="assets/js/draw-svg-plugin.min.js" type="text/javascript"></script>
   <script src="assets/js/scroll-trigger.min.js" type="text/javascript"></script>
   <script src="assets/js/split-text.min.js" type="text/javascript"></script>
+  <script type="module" src="assets/js/site-animations.js"></script>
 </body>
 
 </html>

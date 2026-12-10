@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="3.4" fill="#102545"/>
+    </pattern>
+    <linearGradient id="fade" x2="65%" y2="100%">
+      <stop stop-color="#fff"/>
+      <stop offset=".8" stop-color="#fff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="soft-edge">
+      <rect width="300" height="300" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <path d="M58 236C11 184 47 142 100 144c51 2 13-95 75-108 59-12 101 49 87 106-12 50 30 96-17 128-49 33-142 16-187-34Z" fill="url(#dots)" mask="url(#soft-edge)"/>
+</svg>
