@@ -1,0 +1,466 @@
+html.awaiting-hero-video {
+      background: #112448;
+    }
+
+    /* Only hide the hero block while the background video buffers (not the whole site). */
+    html.awaiting-hero-video .hero-home-section .master-hero-home,
+    html.awaiting-hero-video .hero-home-section .map-card {
+      visibility: hidden;
+    }
+
+    .video-hero-home {
+      background-color: #112448;
+      isolation: isolate;
+    }
+
+    .video-hero-home > video {
+      z-index: -1;
+    }
+
+    .video-hero-home>.main-container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-home-section .content-hero-home {
+      gap: clamp(.75rem, 2vw, 1.25rem);
+    }
+
+    .hjmh-hero-description {
+      margin: 0;
+    }
+
+    .map-card .label-small {
+      color: #fff;
+    }
+
+    .hero-home-section .overlay-hero-home {
+      background-image: linear-gradient(to top, rgb(0 0 0 / 78%), rgb(0 0 0 / 55%) 66%, transparent);
+      height: min(100%, clamp(22rem, 43vw, 33rem));
+      pointer-events: none;
+    }
+
+    .section.hjmh-overview {
+      color: #101e38;
+    }
+
+    .section.hjmh-overview .label-large,
+    .section.hjmh-overview .text-h4 {
+      color: #101e38;
+    }
+
+    .hjmh-overview .feature-card .text-h6 {
+      color: #0c2356;
+    }
+
+    .hjmh-overview .feature-card .tone-medium {
+      color: #354e78;
+    }
+
+    .hjmh-overview-feature-visual {
+      display: grid;
+      place-items: center;
+      width: 100%;
+    }
+
+    .hjmh-overview .icon-feature-card {
+      display: block;
+      width: min(100%, clamp(6rem, 11vw, 8.5rem));
+      height: auto;
+      transform-origin: 50% 100%;
+    }
+
+    .section.philosophy-section #hjmh-approach-title,
+    .section.philosophy-section .heading-column > div {
+      color: #112448;
+    }
+
+    .section.philosophy-section .content-column > .cta-main:where(.w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f) {
+      color: #fff;
+    }
+
+    .section.philosophy-section .content-column > .cta-main:where(.w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f):is(:hover, :focus-visible) {
+      color: #112448;
+    }
+
+    .section.philosophy-section .content-column > .cta-main .button-bg:where(.w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f) {
+      background-color: #112448;
+      border-color: #112448;
+    }
+
+    .section.philosophy-section .content-column > .cta-main .button-bg:where(.w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f):hover {
+      background-color: #f7d686;
+      border-color: #f7d686;
+    }
+
+    .section.philosophy-section .content-column > .cta-main .button-text:where(.w-variant-1ff8d96e-78cc-eac8-de90-206ecdaded5f) {
+      text-shadow: 0 1.5em 0 #112448;
+    }
+
+    .section.philosophy-section .content-column > .cta-main:focus-visible {
+      outline: 2px solid #112448;
+      outline-offset: 4px;
+    }
+
+    .section.hjmh-services {
+      padding-block: clamp(4rem, 9vw, 8rem);
+      background: #f3eee4;
+      color: #101e38;
+    }
+
+    .hjmh-services-intro {
+      max-width: 54rem;
+      margin: 0 auto clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+    }
+
+    .hjmh-services-intro-foot {
+      margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+    }
+
+    .hjmh-services-intro p {
+      max-width: 62ch;
+      margin: 0 auto;
+    }
+
+    .hjmh-services-intro .label-master {
+      display: inline-flex;
+      background: #fff;
+      color: #101e38;
+    }
+
+    .hjmh-services-intro h2 {
+      margin: .75rem 0 1rem;
+      color: inherit;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .hjmh-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.875rem, 1.6vw, 1.25rem);
+      max-width: 66rem;
+      margin-inline: auto;
+    }
+
+    .hjmh-service-card .link-program-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
+      height: 100%;
+      min-height: 17rem;
+      padding: 0;
+      overflow: hidden;
+      background: #e8edf4;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .hjmh-service-card .image-wrap-program-card {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+
+    .hjmh-service-card .image-wrap-program-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgb(8 21 44 / 0%) 10%,
+          rgb(8 21 44 / 15%) 28%,
+          rgb(8 21 44 / 55%) 55%,
+          rgb(8 21 44 / 84%) 82%,
+          rgb(8 21 44 / 92%) 100%);
+    }
+
+    .hjmh-service-card img[src$="illustration-branded-merchandise.webp"] {
+      object-fit: contain;
+    }
+
+    .hjmh-service-card .content-program-card {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: auto;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: .65rem;
+      row-gap: .65rem;
+      padding: 1.15rem 1rem 1.05rem;
+      text-shadow: 0 1px 5px rgb(8 21 44 / 55%);
+    }
+
+    .hjmh-service-card .name-wrap-program-card {
+      gap: .5rem;
+    }
+
+    .hjmh-service-card h3 {
+      margin: 0;
+      color: inherit;
+      font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+      line-height: 1.2;
+    }
+
+    .hjmh-service-card p {
+      margin: 0;
+      color: #e5ebf5;
+    }
+
+    .hjmh-service-action {
+      position: absolute;
+      z-index: 1;
+      top: .75rem;
+      right: .75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      padding: 0;
+      border-radius: 50%;
+      background: #f7e4b9;
+      color: #101e38;
+      text-shadow: none;
+    }
+
+    .hjmh-service-action-icon,
+    .hjmh-service-action-icon svg {
+      display: block;
+      width: .85rem;
+      height: .85rem;
+    }
+
+    .hjmh-services-all {
+      display: inline-flex;
+      align-items: center;
+      gap: .625rem;
+      padding: .55rem .875rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hjmh-services-all {
+      display: flex;
+      width: fit-content;
+      margin: 2rem auto 0;
+      padding: .75rem 1.25rem;
+      background: #101e38;
+      color: #fff;
+    }
+
+    .hjmh-services a:focus-visible {
+      outline: 2px solid #a86500;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hjmh-service-card .link-program-card {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .hjmh-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hjmh-service-card .link-program-card {
+        min-height: 22rem;
+        flex-flow: column;
+      }
+
+      .hjmh-service-card .image-wrap-program-card {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hjmh-service-card .content-program-card {
+        margin-top: auto;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hjmh-services-grid {
+        grid-template-columns: 1fr;
+        max-width: 25rem;
+      }
+    }
+
+    .section.hjmh-print-feature {
+      padding-block: clamp(3.5rem, 6vw, 5rem);
+      background: #112448;
+      color: #fff;
+    }
+
+    .hjmh-print-feature-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      max-width: 66rem;
+      margin-inline: auto;
+    }
+
+    .hjmh-print-feature-media {
+      position: relative;
+      align-self: stretch;
+      overflow: hidden;
+      border-radius: clamp(1rem, 2vw, 2rem);
+    }
+
+    .hjmh-print-feature-media img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hjmh-print-feature h2 {
+      margin: .75rem 0 1.25rem;
+      color: inherit;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      line-height: 1.12;
+    }
+
+    .hjmh-print-feature p {
+      margin: 0;
+      color: #d8dfec;
+    }
+
+    .hjmh-print-feature-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .625rem;
+      margin-top: 1.375rem;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      background: #fff;
+      color: #112448;
+      font-weight: 700;
+    }
+
+    .hjmh-print-feature-link:hover {
+      background: #f7d686;
+    }
+
+    .hjmh-print-feature-link:focus-visible {
+      outline: 2px solid #f7d686;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 767px) {
+      .hjmh-print-feature-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hjmh-print-feature-media img {
+        position: static;
+        height: auto;
+      }
+    }
+
+    .section.hjmh-audiences {
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+      background: #f8f3e8;
+      color: #112448;
+    }
+
+    .hjmh-audiences-layout {
+      max-width: 66rem;
+      margin-inline: auto;
+    }
+
+    .hjmh-audiences-intro {
+      margin-bottom: 1.5rem;
+    }
+
+    .hjmh-audiences h2 {
+      margin: .5rem 0 .75rem;
+      color: inherit;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      line-height: 1.13;
+    }
+
+    .hjmh-audiences p {
+      margin: 0;
+    }
+
+    .hjmh-audiences .contact-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .hjmh-audiences .card-contact {
+      min-height: 0;
+      justify-content: flex-start;
+      gap: .55rem;
+      padding: 1rem .25rem .5rem;
+      border-top: 1px solid #d8cdb9;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .hjmh-audience-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      box-sizing: border-box;
+      padding: .45rem;
+      margin-bottom: .2rem;
+      border-radius: .625rem;
+      background: #f1e5cd;
+    }
+
+    .hjmh-audience-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hjmh-audiences .card-contact h3 {
+      margin: 0;
+      color: inherit;
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    .hjmh-audiences .card-contact p {
+      color: #495368;
+    }
+
+    @media (max-width: 991px) {
+      .hjmh-audiences .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hjmh-audiences .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 479px) {
+      .hjmh-audiences .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #services {
+      scroll-margin-top: 6rem;
+    }

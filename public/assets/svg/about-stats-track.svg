@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 298" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="curve-path" d="M-0.0625 245.5C304.861 245.5 441.551 52.5 725.946 52.5C1010.34 52.5 1079.44 245.5 1439.94 245.5" />
+  </defs>
+  <use href="#curve-path" stroke="#f09e04" stroke-width="105" fill="none" />
+  <text font-size="40" font-weight="600" letter-spacing="0.04em" fill="#262626" dominant-baseline="middle">
+    <textPath id="curved-text" href="#curve-path" startOffset="50%" text-anchor="middle">Printing · Production · Branding</textPath>
+  </text>
+</svg>

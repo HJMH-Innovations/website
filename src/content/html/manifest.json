@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "HJMH Innovations | Printing & Branding in Abuja",
+    "description": "",
+    "bodyFile": "home.body.html",
+    "pageCss": "home.css"
+  },
+  "about": {
+    "title": "About Us | HJMH Innovations Limited",
+    "description": "Learn about HJMH Innovations, our mission, vision and commitment to quality, reliability and innovation.",
+    "bodyFile": "about.body.html",
+    "pageCss": "about.css"
+  },
+  "services": {
+    "title": "Printing & Branding Services | HJMH Innovations",
+    "description": "Explore digital printing, large-format printing, signage, corporate stationery, branded merchandise and promotional materials.",
+    "bodyFile": "services.body.html",
+    "pageCss": null
+  },
+  "contact": {
+    "title": "Contact Us | HJMH Innovations Limited",
+    "description": "Visit HJMH Innovations Limited at Suite B1, SHM Complex, Mabushi, Abuja, to discuss your printing or branding project.",
+    "bodyFile": "contact.body.html",
+    "pageCss": null
+  },
+  "our-works": {
+    "title": "Our Works | HJMH Innovations Limited",
+    "description": "Explore examples of our printing and branding work, from business stationery and postcards to exhibition banners and signage.",
+    "bodyFile": "our-works.body.html",
+    "pageCss": null
+  }
+}
