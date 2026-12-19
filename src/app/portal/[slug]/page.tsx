@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 type PortalSlugPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,7 +10,10 @@ function first(value: string | string[] | undefined) {
 }
 
 export default async function PortalSlugRedirectPage({ params, searchParams }: PortalSlugPageProps) {
-  await params; // legacy /portal/<slug> URLs
+  const { slug } = await params;
+  // Cache Components requires a placeholder param; do not redirect during its prerender.
+  if (slug === "_") notFound();
+
   const sp = await searchParams;
   const query = new URLSearchParams();
   if (first(sp.view) === "completed") query.set("view", "completed");
