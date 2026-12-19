@@ -1,6 +1,6 @@
 /** Hostname only, e.g. `myorders.hjmhinnovations.com`. Empty = no host split (local). */
 export function portalHostname() {
-  return normalizeHost(process.env.PORTAL_HOST);
+  return normalizeHost(process.env.PORTAL_HOST ?? "");
 }
 
 export function requestHostname(hostHeader: string | null) {
