@@ -1436,47 +1436,53 @@ html:has(.portal-root) {
 
 .portal-jobs-empty {
   display: grid;
+  align-content: center;
   justify-items: center;
-  gap: 0.45rem;
-  padding: clamp(1.4rem, 4vw, 2.25rem) 1rem;
-  border: 1px dashed #c9d5e8;
-  border-radius: 0.85rem;
-  background: #f7f9fc;
+  gap: 0.35rem;
+  padding: clamp(1rem, 3vw, 1.5rem) 1rem;
+  border: 1px solid #d8e2ef;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
   text-align: center;
 }
 
 .portal-jobs-empty .portal-card-icon-wrap {
-  width: 2.65rem;
-  height: 2.65rem;
-  margin-bottom: 0.2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background: #e4ecf7;
   color: #3a567a;
 }
 
 .portal-jobs-empty h2 {
-  font-size: 1.1rem;
+  font-family: inherit;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.25;
 }
 
 .portal-jobs-empty p {
   max-width: 34ch;
   color: #52627a;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  line-height: 1.4;
 }
 
 .portal-jobs-empty .portal-empty-switch {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  margin-top: 0.35rem;
-  padding-inline: 0.9rem;
-  border: 1px solid #d1dbe9;
-  border-radius: 0.6rem;
+  margin-top: 0.15rem;
+  padding-inline: 0.8rem;
+  border: 1px solid #d8e1ec;
+  border-radius: 0.5rem;
   background: #e9eef5;
   color: #243e60;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .portal-empty-switch:hover {
