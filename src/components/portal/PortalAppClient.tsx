@@ -12,6 +12,7 @@ import {
   fetchPortalPublicContact,
   fetchPortalShare,
   loadPortalTokens,
+  portalSignOut,
   type PortalTokens,
 } from "@/lib/portal-api";
 import {
@@ -45,6 +46,7 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
   const [authTick, setAuthTick] = useState(0);
   const [shareTick, setShareTick] = useState(0);
   const [publicContact, setPublicContact] = useState<PortalContact>(defaultPortalContact);
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -180,6 +182,22 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
     };
   }, [selectedJobId, loadJobs, authTick, track]);
 
+  async function onUnavailableSignOut() {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await portalSignOut();
+    } finally {
+      setSigningOut(false);
+      setError(null);
+      setAccount(null);
+      setSessionSlug(null);
+      setLocked(true);
+      setBooting(false);
+      setAuthTick((value) => value + 1);
+    }
+  }
+
   function onSignedIn(tokens: PortalTokens) {
     const target = portalPath({
       view: view === "completed" ? "completed" : undefined,
@@ -239,17 +257,28 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
   if (error && !account) {
     return (
       <PortalGate title="Your portal is unavailable" lede={error} contact={publicContact}>
-        <button
-          className="portal-button"
-          type="button"
-          onClick={() => {
-            setError(null);
-            setBooting(true);
-            setAuthTick((value) => value + 1);
-          }}
-        >
-          Try again
-        </button>
+        <div className="portal-gate-actions">
+          <button
+            className="portal-button"
+            type="button"
+            disabled={signingOut}
+            onClick={() => {
+              setError(null);
+              setBooting(true);
+              setAuthTick((value) => value + 1);
+            }}
+          >
+            Try again
+          </button>
+          <button
+            className="portal-button portal-button--quiet"
+            type="button"
+            disabled={signingOut}
+            onClick={() => void onUnavailableSignOut()}
+          >
+            {signingOut ? "Signing out…" : "Sign out"}
+          </button>
+        </div>
       </PortalGate>
     );
   }

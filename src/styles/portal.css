@@ -167,12 +167,36 @@ html:has(.portal-root) {
 }
 
 .portal-gate-card > .portal-form,
-.portal-gate-card > .portal-button {
+.portal-gate-card > .portal-button,
+.portal-gate-card > .portal-gate-actions {
   margin-top: 1.4rem;
 }
 
-.portal-gate-card > .portal-button {
+.portal-gate-card > .portal-button,
+.portal-gate-actions .portal-button {
   width: 100%;
+}
+
+.portal-gate-actions {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.portal-button--quiet {
+  min-height: 2.5rem;
+  background: transparent;
+  color: #526783;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.portal-button--quiet:hover {
+  background: transparent;
+  color: #112448;
+}
+
+.portal-button--quiet:disabled {
+  opacity: 0.6;
 }
 
 @media (width < 760px) {

@@ -205,13 +205,16 @@ export async function refreshPortalTokens(): Promise<PortalTokens | null> {
 
 export async function portalSignOut() {
   const current = loadPortalTokens();
-  await fetch(portalApiUrl("/portal/auth/sign-out"), {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(current?.refreshToken ? { refreshToken: current.refreshToken } : {}),
-  });
-  persist(null);
+  try {
+    await fetch(portalApiUrl("/portal/auth/sign-out"), {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(current?.refreshToken ? { refreshToken: current.refreshToken } : {}),
+    });
+  } finally {
+    persist(null);
+  }
 }
 
 export async function portalLock(slug: string, tokens: PortalTokens) {
