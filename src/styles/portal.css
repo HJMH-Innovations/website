@@ -925,11 +925,23 @@ html:has(.portal-root) {
   gap: 0.5rem;
 }
 
+.portal-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(100%, 22rem);
+}
+
+.portal-switch-row .portal-switch {
+  flex: 1;
+  min-width: 0;
+}
+
 .portal-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.25rem;
-  width: min(100%, 22rem);
+  width: 100%;
   padding: 0.25rem;
   border: 1px solid #cdd7e5;
   border-radius: 0.85rem;
@@ -975,6 +987,36 @@ html:has(.portal-root) {
   display: grid;
   gap: 0.65rem;
   overflow: visible;
+}
+
+.portal-refresh {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.8rem;
+  min-height: 2.8rem;
+  padding: 0;
+  border: 1px solid #cdd7e5;
+  border-radius: 50%;
+  background: #f8faff;
+  color: #284871;
+  cursor: pointer;
+}
+
+.portal-refresh:hover {
+  border-color: #11244855;
+  background: #fff;
+}
+
+.portal-refresh:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-refresh[aria-busy="true"] svg {
+    animation: portal-spin 0.7s linear infinite;
+  }
 }
 
 .portal-search input,
@@ -1078,7 +1120,8 @@ html:has(.portal-root) {
 .portal-search input:focus-visible,
 .portal-filter-trigger:focus-visible,
 .portal-filter-option:focus-visible,
-.portal-clear:focus-visible {
+.portal-clear:focus-visible,
+.portal-refresh:focus-visible {
   outline: 2px solid #112448;
   outline-offset: 3px;
 }
@@ -1109,6 +1152,11 @@ html:has(.portal-root) {
   .portal-jobs-area > .portal-account {
     grid-template-columns: 19rem minmax(0, 1fr);
     align-items: start;
+  }
+
+  .portal-jobs-area .portal-switch-row {
+    width: 100%;
+    max-width: none;
   }
 
   .portal-jobs-area .portal-tools {
@@ -1159,7 +1207,6 @@ html:has(.portal-root) {
   height: 100%;
   padding: clamp(1rem, 2vw, 1.3rem);
   border: 1px solid #d1dceb;
-  border-inline-start: 3px solid #7394bc;
   border-radius: 0.85rem;
   background: #fff;
   box-shadow: 0 4px 14px #1124480c;

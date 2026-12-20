@@ -80,7 +80,6 @@ export function JobList({
               </Link>
             </nav>
             <JobListRefresh
-              className="portal-refresh--with-tabs"
               pending={refreshing}
               onRefresh={onRefresh}
             />
@@ -100,14 +99,7 @@ export function JobList({
                   spellCheck={false}
                 />
               </label>
-              <div className="portal-filter-row">
-                <StatusFilter value={status} options={statuses} onChange={setStatus} />
-                <JobListRefresh
-                  className="portal-refresh--with-filter"
-                  pending={refreshing}
-                  onRefresh={onRefresh}
-                />
-              </div>
+              <StatusFilter value={status} options={statuses} onChange={setStatus} />
             </div>
           ) : null}
 
@@ -150,18 +142,16 @@ export function JobList({
 }
 
 function JobListRefresh({
-  className,
   pending,
   onRefresh,
 }: {
-  className?: string;
   pending: boolean;
   onRefresh: () => void;
 }) {
   return (
     <button
       type="button"
-      className={className ? `portal-refresh ${className}` : "portal-refresh"}
+      className="portal-refresh"
       aria-label="Refresh job list"
       aria-busy={pending}
       disabled={pending}
@@ -176,8 +166,12 @@ function RefreshIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
       <path
-        fill="currentColor"
-        d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M20 7v5h-5m5 0a8 8 0 1 0-2.3 5.7"
       />
     </svg>
   );
