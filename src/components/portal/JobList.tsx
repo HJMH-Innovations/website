@@ -168,10 +168,10 @@ function RefreshIcon() {
       <path
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2.15"
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M20 7v5h-5m5 0a8 8 0 1 0-2.3 5.7"
+        d="M15 2 12 5l3 3m-3-3a8 8 0 1 1-8 8"
       />
     </svg>
   );
