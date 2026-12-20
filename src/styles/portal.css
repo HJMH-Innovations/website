@@ -623,6 +623,70 @@ html:has(.portal-root) {
   white-space: nowrap;
 }
 
+.portal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.portal-header .portal-refresh,
+.portal-job-sheet .portal-job-sheet-toolbar.service-sheet-toolbar .portal-refresh {
+  background: #ffffff20 !important;
+  color: #fffcf8;
+  border: 1px solid #ffffff30 !important;
+}
+
+.portal-header .portal-refresh:hover,
+.portal-job-sheet .portal-job-sheet-toolbar.service-sheet-toolbar .portal-refresh:hover {
+  background: #ffffff38 !important;
+}
+
+.portal-header .portal-refresh:focus-visible,
+.portal-job-sheet .portal-refresh:focus-visible {
+  outline-color: #f2b646;
+}
+
+.portal-refresh-announcement {
+  position: fixed;
+  inset: calc(env(safe-area-inset-top) + 4.85rem) 1rem auto;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.portal-root:has(.portal-job-sheet[open]) .portal-header .portal-refresh-announcement {
+  visibility: hidden;
+}
+
+.portal-refresh-toast {
+  padding: 0.6rem 0.95rem;
+  border: 1px solid #c5d8ec;
+  border-radius: 999px;
+  background: #f8faff;
+  box-shadow: 0 4px 16px #08183430;
+  color: #16452f;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.portal-refresh-toast[data-result="error"] {
+  color: #74374f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-refresh-toast {
+    animation: portal-refresh-toast 1550ms ease both;
+  }
+
+  @keyframes portal-refresh-toast {
+    0% { opacity: 0; transform: translateY(-0.65rem); }
+    15%, 80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-0.3rem); }
+  }
+}
+
 .portal-lock {
   flex: none;
   min-height: 2.75rem;

@@ -3,6 +3,7 @@
 import { JobDetailContent } from "@/components/portal/JobDetailContent";
 import { JobProgressBar } from "@/components/portal/JobProgressBar";
 import { StatusPill } from "@/components/portal/PortalChrome";
+import { PortalRefreshButton, PortalRefreshToast, type RefreshNotice } from "@/components/portal/PortalHeader";
 import type { PortalJobView } from "@/lib/portal-view";
 import { gsap } from "gsap";
 import { useEffect, useId, useRef } from "react";
@@ -12,9 +13,12 @@ type PortalJobSheetProps = {
   accountName: string;
   job: PortalJobView | null;
   onClose: () => void;
+  onRefresh: () => void;
+  refreshing: boolean;
+  refreshNotice: RefreshNotice;
 };
 
-export function PortalJobSheet({ open, accountName, job, onClose }: PortalJobSheetProps) {
+export function PortalJobSheet({ open, accountName, job, onClose, onRefresh, refreshing, refreshNotice }: PortalJobSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -121,9 +125,13 @@ export function PortalJobSheet({ open, accountName, job, onClose }: PortalJobShe
         <button type="button" className="service-sheet-back" data-sheet-close autoFocus>
           <span aria-hidden="true">←</span> All jobs
         </button>
-        <button type="button" className="service-sheet-close" data-sheet-close aria-label="Close job details">
-          <span aria-hidden="true">×</span>
-        </button>
+        <div className="portal-header-actions">
+          <PortalRefreshButton onRefresh={onRefresh} pending={refreshing} />
+          <button type="button" className="service-sheet-close" data-sheet-close aria-label="Close job details">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <PortalRefreshToast notice={refreshNotice} />
       </div>
       <div className="portal-job-sheet-hero" ref={heroRef}>
         <div className="portal-job-sheet-hero-bg" aria-hidden="true">

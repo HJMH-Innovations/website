@@ -17,13 +17,9 @@ const statusOrder = Object.values(portalApiStatus);
 export function JobList({
   account,
   view,
-  onRefresh,
-  refreshing = false,
 }: {
   account: PortalAccountView;
   view: "active" | "completed";
-  onRefresh: () => void;
-  refreshing?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
@@ -81,10 +77,6 @@ export function JobList({
                 <PortalNavigationHint />
               </Link>
             </nav>
-            <JobListRefresh
-              pending={refreshing}
-              onRefresh={onRefresh}
-            />
           </div>
 
           {listed.length > 0 ? (
@@ -154,40 +146,6 @@ export function JobList({
         </div>
       </div>
     </>
-  );
-}
-
-function JobListRefresh({
-  pending,
-  onRefresh,
-}: {
-  pending: boolean;
-  onRefresh: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className="portal-refresh"
-      aria-label="Refresh job list"
-      aria-busy={pending}
-      disabled={pending}
-      onClick={onRefresh}
-    >
-      <RefreshIcon />
-    </button>
-  );
-}
-
-function RefreshIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M13.707 1.293a1 1 0 0 1 0 1.414L12.405 4.01A9 9 0 1 1 3 13a1 1 0 1 1 2 0 7 7 0 1 0 7.427-6.987l1.28 1.28a1 1 0 0 1-1.414 1.414l-3-3a1 1 0 0 1 0-1.414l3-3a1 1 0 0 1 1.414 0"
-        fill="currentColor"
-      />
-    </svg>
   );
 }
 

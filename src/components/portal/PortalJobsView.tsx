@@ -2,6 +2,7 @@
 
 import { JobDetailPage } from "@/components/portal/JobDetailPage";
 import { JobList } from "@/components/portal/JobList";
+import type { RefreshNotice } from "@/components/portal/PortalHeader";
 import { PortalJobSheet } from "@/components/portal/PortalJobSheet";
 import { usePortalMobileLayout } from "@/components/portal/usePortalMobileLayout";
 import { portalPath, type PortalAccountView } from "@/lib/portal-view";
@@ -14,12 +15,14 @@ export function PortalJobsView({
   selectedJobId,
   onRefresh,
   refreshing,
+  refreshNotice,
 }: {
   account: PortalAccountView;
   view: "active" | "completed";
   selectedJobId: string | null;
   onRefresh: () => void;
   refreshing: boolean;
+  refreshNotice: RefreshNotice;
 }) {
   const router = useRouter();
 
@@ -58,13 +61,16 @@ export function PortalJobsView({
 
   return (
     <>
-      <JobList account={account} view={view} onRefresh={onRefresh} refreshing={refreshing} />
+      <JobList account={account} view={view} />
       {isMobile ? (
         <PortalJobSheet
           open={Boolean(job)}
           accountName={account.name}
           job={job}
           onClose={closeSheet}
+          onRefresh={onRefresh}
+          refreshing={refreshing}
+          refreshNotice={refreshNotice}
         />
       ) : null}
     </>

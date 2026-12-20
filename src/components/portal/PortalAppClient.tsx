@@ -3,7 +3,7 @@
 import { PortalAccount } from "@/components/portal/PortalAccount";
 import { JobDetailPage } from "@/components/portal/JobDetailPage";
 import { PortalContactBand, PortalGate, PortalOpening } from "@/components/portal/PortalChrome";
-import { PortalHeader } from "@/components/portal/PortalHeader";
+import { PortalHeader, type RefreshNotice } from "@/components/portal/PortalHeader";
 import { SignInForm } from "@/components/portal/SignInForm";
 import {
   PortalApiError,
@@ -23,7 +23,7 @@ import {
 } from "@/lib/portal-map";
 import { portalPath, type PortalAccountView, type PortalContact, type PortalJobView } from "@/lib/portal-view";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type PortalAppClientProps = {
   shareToken: string | null;
@@ -47,6 +47,24 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
   const [shareTick, setShareTick] = useState(0);
   const [publicContact, setPublicContact] = useState<PortalContact>(defaultPortalContact);
   const [signingOut, setSigningOut] = useState(false);
+  const [refreshNotice, setRefreshNotice] = useState<RefreshNotice>(null);
+  const refreshRequested = useRef(false);
+
+  useEffect(() => {
+    if (!refreshNotice) return;
+    const timer = window.setTimeout(() => setRefreshNotice(null), 1550);
+    return () => window.clearTimeout(timer);
+  }, [refreshNotice]);
+
+  function refreshOrders() {
+    if (booting || refreshRequested.current) return;
+    refreshRequested.current = true;
+    setRefreshNotice(null);
+    setError(null);
+    setBooting(true);
+    if (track) setShareTick((value) => value + 1);
+    else setAuthTick((value) => value + 1);
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -111,6 +129,8 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
     setBooting(true);
     let alive = true;
 
+    const manualRefresh = refreshRequested.current;
+    refreshRequested.current = false;
     fetchPortalShare(shareToken, controller.signal)
       .then((job) => {
         if (!alive) return;
@@ -118,6 +138,7 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         setSharedContact(contactFromApi(job.contact));
         setLocked(false);
         setBooting(false);
+        if (manualRefresh) setRefreshNotice("success");
       })
       .catch((failure: unknown) => {
         if (!alive || controller.signal.aborted) return;
@@ -130,6 +151,7 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         }
         setError(failure instanceof Error ? failure.message : "Unable to open this track link.");
         setBooting(false);
+        if (manualRefresh) setRefreshNotice("error");
       });
 
     return () => {
@@ -154,6 +176,8 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
     setBooting(true);
     let alive = true;
 
+    const manualRefresh = refreshRequested.current;
+    refreshRequested.current = false;
     loadJobs(slug, selectedJobId, controller.signal)
       .then((nextAccount) => {
         if (!alive) return;
@@ -162,6 +186,7 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         setLoadedJobId(selectedJobId);
         setLocked(false);
         setBooting(false);
+        if (manualRefresh) setRefreshNotice("success");
       })
       .catch((failure: unknown) => {
         if (!alive || controller.signal.aborted) return;
@@ -174,6 +199,7 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         }
         setError(failure instanceof Error ? failure.message : "Unable to load your jobs.");
         setBooting(false);
+        if (manualRefresh) setRefreshNotice("error");
       });
 
     return () => {
@@ -236,13 +262,13 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         </PortalGate>
       );
     }
-    if (booting || !sharedJob) {
+    if (!sharedJob) {
       return <PortalOpening />;
     }
     return (
       <>
-        <PortalHeader share loading={false} />
-        <main className="portal-shell">
+        <PortalHeader share loading={booting} onRefresh={refreshOrders} refreshNotice={refreshNotice} />
+        <main className="portal-shell" aria-busy={booting}>
           <JobDetailPage accountName="Shared job" job={sharedJob} share />
         </main>
         <PortalContactBand contact={sharedContact ?? publicContact} />
@@ -310,12 +336,8 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         setBooting(true);
         setAuthTick((value) => value + 1);
       }}
-      onRefresh={() => {
-        setError(null);
-        setBooting(true);
-        setAuthTick((value) => value + 1);
-      }}
-      refreshing={booting}
+      onRefresh={refreshOrders}
+      refreshNotice={refreshNotice}
     />
   );
 }

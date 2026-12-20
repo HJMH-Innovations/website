@@ -1,6 +1,6 @@
 import { PortalJobsView } from "@/components/portal/PortalJobsView";
 import { PortalContactBand } from "@/components/portal/PortalChrome";
-import { PortalHeader } from "@/components/portal/PortalHeader";
+import { PortalHeader, type RefreshNotice } from "@/components/portal/PortalHeader";
 import type { PortalAccountView } from "@/lib/portal-view";
 import { Suspense } from "react";
 
@@ -12,7 +12,7 @@ export function PortalAccount({
   error,
   onRetry,
   onRefresh,
-  refreshing,
+  refreshNotice,
 }: {
   account: PortalAccountView;
   view: "active" | "completed";
@@ -21,12 +21,12 @@ export function PortalAccount({
   error: string | null;
   onRetry: () => void;
   onRefresh: () => void;
-  refreshing: boolean;
+  refreshNotice: RefreshNotice;
 }) {
   return (
     <>
       <Suspense fallback={<header className="portal-header" />}>
-        <PortalHeader slug={account.slug} loading={loading} />
+        <PortalHeader slug={account.slug} loading={loading} onRefresh={onRefresh} refreshNotice={refreshNotice} />
       </Suspense>
       <main className="portal-shell" aria-busy={loading}>
         {error ? (
@@ -41,7 +41,8 @@ export function PortalAccount({
             view={view}
             selectedJobId={selectedJobId}
             onRefresh={onRefresh}
-            refreshing={refreshing}
+            refreshing={loading}
+            refreshNotice={refreshNotice}
           />
         </Suspense>
       </main>
