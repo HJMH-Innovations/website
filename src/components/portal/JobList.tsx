@@ -42,9 +42,11 @@ export function JobList({
   const completedCount = account.jobs.length - activeCount;
   const listed = account.jobs.filter((job) => job.bucket === view);
   const listLabel = view === "active" ? "Active jobs" : "Completed jobs";
+  const otherView = view === "active" ? "completed" : "active";
   const statuses = statusOrder.filter((label) => listed.some((job) => job.status === label));
   const filtered = useMemo(() => filterJobs(listed, query, status), [listed, query, status]);
   const searching = query.trim().length > 0 || status !== "all";
+  const showTabNavigation = () => setTabNavigation((count) => count + 1);
 
   return (
     <>
@@ -65,7 +67,7 @@ export function JobList({
               <Link
                 href={portalPath()}
                 aria-current={view === "active" ? "page" : undefined}
-                onNavigate={view !== "active" ? () => setTabNavigation((count) => count + 1) : undefined}
+                onNavigate={view !== "active" ? showTabNavigation : undefined}
               >
                 Active <span className="portal-count">{activeCount}</span>
                 <PortalNavigationHint />
@@ -73,7 +75,7 @@ export function JobList({
               <Link
                 href={portalPath({ view: "completed" })}
                 aria-current={view === "completed" ? "page" : undefined}
-                onNavigate={view !== "completed" ? () => setTabNavigation((count) => count + 1) : undefined}
+                onNavigate={view !== "completed" ? showTabNavigation : undefined}
               >
                 Completed <span className="portal-count">{completedCount}</span>
                 <PortalNavigationHint />
@@ -105,7 +107,21 @@ export function JobList({
 
           <section className="portal-stack" aria-label={listLabel}>
             {listed.length === 0 ? (
-              <p className="portal-empty">{emptyCopy(view, activeCount, completedCount)}</p>
+              <div className="portal-jobs-empty">
+                <JobTitleIcon />
+                <h2>No {view} jobs yet</h2>
+                <p>{view === "active"
+                  ? "Jobs in progress will appear here."
+                  : "Finished jobs will appear here when they’re ready or delivered."}</p>
+                <Link
+                  className="portal-empty-switch"
+                  href={portalPath({ view: otherView })}
+                  onNavigate={showTabNavigation}
+                >
+                  View {otherView} jobs
+                  <PortalNavigationHint />
+                </Link>
+              </div>
             ) : filtered.length === 0 ? (
               <p className="portal-empty">
                 No jobs match {searching ? "that search" : "this list"}.
@@ -164,14 +180,12 @@ function JobListRefresh({
 
 function RefreshIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 2 12 5l3 3m-3-3a8 8 0 1 1-8 8"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M13.707 1.293a1 1 0 0 1 0 1.414L12.405 4.01A9 9 0 1 1 3 13a1 1 0 1 1 2 0 7 7 0 1 0 7.427-6.987l1.28 1.28a1 1 0 0 1-1.414 1.414l-3-3a1 1 0 0 1 0-1.414l3-3a1 1 0 0 1 1.414 0"
+        fill="currentColor"
       />
     </svg>
   );
@@ -334,8 +348,3 @@ function filterJobs(jobs: PortalJobView[], query: string, status: string) {
   });
 }
 
-function emptyCopy(view: "active" | "completed", activeCount: number, completedCount: number) {
-  if (activeCount === 0 && completedCount === 0) return "HJMH has not added a job to this portal yet.";
-  if (view === "active") return "Nothing is in progress. Completed jobs are in the other list.";
-  return "Completed jobs show here after handover.";
-}
