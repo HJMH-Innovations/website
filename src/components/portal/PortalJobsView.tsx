@@ -12,10 +12,14 @@ export function PortalJobsView({
   account,
   view,
   selectedJobId,
+  onRefresh,
+  refreshing,
 }: {
   account: PortalAccountView;
   view: "active" | "completed";
   selectedJobId: string | null;
+  onRefresh: () => void;
+  refreshing: boolean;
 }) {
   const router = useRouter();
 
@@ -54,7 +58,7 @@ export function PortalJobsView({
 
   return (
     <>
-      <JobList account={account} view={view} />
+      <JobList account={account} view={view} onRefresh={onRefresh} refreshing={refreshing} />
       {isMobile ? (
         <PortalJobSheet
           open={Boolean(job)}

@@ -14,9 +14,26 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const statusOrder = Object.values(portalApiStatus);
 
-export function JobList({ account, view }: { account: PortalAccountView; view: "active" | "completed" }) {
+export function JobList({
+  account,
+  view,
+  onRefresh,
+  refreshing = false,
+}: {
+  account: PortalAccountView;
+  view: "active" | "completed";
+  onRefresh: () => void;
+  refreshing?: boolean;
+}) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
+  const [tabNavigation, setTabNavigation] = useState(0);
+
+  useEffect(() => {
+    if (!tabNavigation) return;
+    const timeout = window.setTimeout(() => setTabNavigation(0), 220);
+    return () => window.clearTimeout(timeout);
+  }, [tabNavigation]);
 
   useEffect(() => {
     setStatus("all");
@@ -42,20 +59,32 @@ export function JobList({ account, view }: { account: PortalAccountView; view: "
       </header>
       <div className="portal-jobs-area">
         <div className="portal-account">
-          <nav className="portal-switch" aria-label="Job lists">
-            <Link
-              href={portalPath()}
-              aria-current={view === "active" ? "page" : undefined}
-            >
-              Active <span className="portal-count">{activeCount}</span>
-            </Link>
-            <Link
-              href={portalPath({ view: "completed" })}
-              aria-current={view === "completed" ? "page" : undefined}
-            >
-              Completed <span className="portal-count">{completedCount}</span>
-            </Link>
-          </nav>
+          <div className="portal-switch-row">
+            <nav className="portal-switch" aria-label="Job lists">
+              {tabNavigation > 0 ? <span hidden data-portal-link-pending /> : null}
+              <Link
+                href={portalPath()}
+                aria-current={view === "active" ? "page" : undefined}
+                onNavigate={view !== "active" ? () => setTabNavigation((count) => count + 1) : undefined}
+              >
+                Active <span className="portal-count">{activeCount}</span>
+                <PortalNavigationHint />
+              </Link>
+              <Link
+                href={portalPath({ view: "completed" })}
+                aria-current={view === "completed" ? "page" : undefined}
+                onNavigate={view !== "completed" ? () => setTabNavigation((count) => count + 1) : undefined}
+              >
+                Completed <span className="portal-count">{completedCount}</span>
+                <PortalNavigationHint />
+              </Link>
+            </nav>
+            <JobListRefresh
+              className="portal-refresh--with-tabs"
+              pending={refreshing}
+              onRefresh={onRefresh}
+            />
+          </div>
 
           {listed.length > 0 ? (
             <div className="portal-tools">
@@ -71,7 +100,14 @@ export function JobList({ account, view }: { account: PortalAccountView; view: "
                   spellCheck={false}
                 />
               </label>
-              <StatusFilter value={status} options={statuses} onChange={setStatus} />
+              <div className="portal-filter-row">
+                <StatusFilter value={status} options={statuses} onChange={setStatus} />
+                <JobListRefresh
+                  className="portal-refresh--with-filter"
+                  pending={refreshing}
+                  onRefresh={onRefresh}
+                />
+              </div>
             </div>
           ) : null}
 
@@ -110,6 +146,40 @@ export function JobList({ account, view }: { account: PortalAccountView; view: "
         </div>
       </div>
     </>
+  );
+}
+
+function JobListRefresh({
+  className,
+  pending,
+  onRefresh,
+}: {
+  className?: string;
+  pending: boolean;
+  onRefresh: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={className ? `portal-refresh ${className}` : "portal-refresh"}
+      aria-label="Refresh job list"
+      aria-busy={pending}
+      disabled={pending}
+      onClick={onRefresh}
+    >
+      <RefreshIcon />
+    </button>
+  );
+}
+
+function RefreshIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"
+      />
+    </svg>
   );
 }
 

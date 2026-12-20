@@ -310,6 +310,12 @@ export function PortalAppClient({ shareToken, view, selectedJobId, track }: Port
         setBooting(true);
         setAuthTick((value) => value + 1);
       }}
+      onRefresh={() => {
+        setError(null);
+        setBooting(true);
+        setAuthTick((value) => value + 1);
+      }}
+      refreshing={booting}
     />
   );
 }

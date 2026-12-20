@@ -11,6 +11,8 @@ export function PortalAccount({
   loading,
   error,
   onRetry,
+  onRefresh,
+  refreshing,
 }: {
   account: PortalAccountView;
   view: "active" | "completed";
@@ -18,6 +20,8 @@ export function PortalAccount({
   loading: boolean;
   error: string | null;
   onRetry: () => void;
+  onRefresh: () => void;
+  refreshing: boolean;
 }) {
   return (
     <>
@@ -32,7 +36,13 @@ export function PortalAccount({
           </div>
         ) : null}
         <Suspense fallback={<div className="portal-account portal-empty">Loading jobs…</div>}>
-          <PortalJobsView account={account} view={view} selectedJobId={selectedJobId} />
+          <PortalJobsView
+            account={account}
+            view={view}
+            selectedJobId={selectedJobId}
+            onRefresh={onRefresh}
+            refreshing={refreshing}
+          />
         </Suspense>
       </main>
       <PortalContactBand contact={account.contact} />
