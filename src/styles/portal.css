@@ -1896,7 +1896,55 @@ html:has(.portal-root) {
 
 .portal-contact-phones {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.55rem;
+}
+
+.portal-phone-row {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+}
+
+.portal-contact-field > a,
+.portal-phone-call {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  color: #112448;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.portal-contact-field > a:hover,
+.portal-phone-call:hover {
+  text-decoration: underline;
+}
+
+.portal-phone-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #e8f7ee;
+  color: #128c7e;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.portal-phone-whatsapp:hover {
+  background: #d4f0df;
+  color: #0d6e63;
+}
+
+.portal-phone-whatsapp:focus-visible {
+  outline: 2px solid #f2b646;
+  outline-offset: 3px;
 }
 
 .portal-contact h2,
@@ -1910,21 +1958,6 @@ html:has(.portal-root) {
 
 .portal-contact p {
   color: #5c6780;
-}
-
-.portal-contact a {
-  display: block;
-  min-height: 0;
-  padding: 0;
-  color: #112448;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.portal-contact a:hover {
-  text-decoration: underline;
 }
 
 .portal-contact a:focus-visible,

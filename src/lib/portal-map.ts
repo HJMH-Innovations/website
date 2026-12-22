@@ -52,7 +52,12 @@ function phoneEntry(raw: string): PortalContact["phones"][number] | null {
   const label = raw.trim();
   if (!label) return null;
   const hrefDigits = label.replace(/[^\d+]/g, "");
-  return { label, href: hrefDigits ? `tel:${hrefDigits}` : `tel:${label}` };
+  const digits = hrefDigits.replace(/\D/g, "");
+  return {
+    label,
+    href: hrefDigits ? `tel:${hrefDigits}` : `tel:${label}`,
+    whatsapp: digits ? `https://wa.me/${digits}` : undefined,
+  };
 }
 
 export function phonesFromContactPhone(contactPhone: string | null | undefined) {

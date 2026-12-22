@@ -1,6 +1,6 @@
 import type gsap from "gsap";
 import type { ScrollTrigger } from "gsap/ScrollTrigger";
-import { animateBlurIn, scrollBatchReveal } from "./reveals";
+import { animateBlurIn, animateClientDirectory, scrollBatchReveal } from "./reveals";
 
 export function animateAbout(gsapApi: typeof gsap, scrollTrigger: typeof ScrollTrigger) {
   animateBlurIn(gsapApi, ".hero-about-section .headline-hero.about > *", { stagger: 0.1, y: 26 });
@@ -19,6 +19,8 @@ export function animateAbout(gsapApi: typeof gsap, scrollTrigger: typeof ScrollT
     stagger: 0.12,
     ease: "power3.out",
   });
+
+  animateClientDirectory(gsapApi, scrollTrigger);
 
   animateRibbon(gsapApi);
   animateFlipCards(gsapApi);

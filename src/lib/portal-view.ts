@@ -1,9 +1,15 @@
 import { isPortalHostname } from "@/lib/portal-host";
 import { portalApiStatus, portalApiUpdateLabel, portalStatusLabel, type PortalApiStatusKey } from "@/lib/portal-labels";
 
+export type PortalPhoneContact = {
+  label: string;
+  href: string;
+  whatsapp?: string;
+};
+
 export type PortalContact = {
   email: string;
-  phones: { label: string; href: string }[];
+  phones: PortalPhoneContact[];
 };
 
 export type PortalStageState = "complete" | "in-progress" | "awaiting" | "on-hold";
@@ -49,7 +55,7 @@ export type PortalClientRecord = {
 export type PortalSettings = {
   sessionHours: number;
   email: string;
-  phones: { label: string; href: string }[];
+  phones: PortalPhoneContact[];
 };
 
 export type PortalUpdateView = {

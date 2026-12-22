@@ -74,3 +74,39 @@ export function scrollRevealElements(
     });
   }
 }
+
+export function animateClientDirectory(gsapApi: typeof gsap, scrollTrigger: typeof ScrollTrigger) {
+  scrollBatchReveal(gsapApi, scrollTrigger, ".hjmh-client-directory h2", "top 94%", {
+    y: 18,
+    duration: 0.6,
+    ease: "power3.out",
+  });
+
+  const tiles = gsapApi.utils.toArray<HTMLElement>(".hjmh-client-directory .hjmh-client-logo");
+  const media = gsapApi.matchMedia();
+  media.add(
+    {
+      wide: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      narrow: "(width < 768px) and (prefers-reduced-motion: no-preference)",
+    },
+    ({ conditions }) => {
+      const columns = conditions?.wide ? 6 : 3;
+
+      for (let start = 0; start < tiles.length; start += columns) {
+        const row = tiles.slice(start, start + columns);
+        const cards = row.map((tile) => tile.firstElementChild);
+
+        gsapApi.from(cards, {
+          autoAlpha: 0,
+          y: -24,
+          scale: 0.96,
+          duration: 0.62,
+          stagger: 0.065,
+          ease: "power3.out",
+          clearProps: "opacity,visibility,transform",
+          scrollTrigger: { trigger: row[0], start: "top 84%", once: true },
+        });
+      }
+    },
+  );
+}

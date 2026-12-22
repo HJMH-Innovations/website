@@ -1,4 +1,5 @@
 import { SiteSvg } from "@/components/decor/SiteSvg";
+import { ClientLogoList } from "@/components/site/ClientLogoList";
 
 export function AboutPageContent() {
   return (
@@ -264,6 +265,12 @@ export function AboutPageContent() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+        <section id="our-clients" className="section hjmh-client-directory" aria-labelledby="about-clients-title">
+          <div className="w-layout-blockcontainer main-container w-container">
+            <h2 id="about-clients-title">Our Clients</h2>
+            <ClientLogoList />
           </div>
         </section>
       </div>

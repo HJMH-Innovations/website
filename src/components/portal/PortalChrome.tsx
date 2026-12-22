@@ -1,3 +1,4 @@
+import { OfficePhoneRow } from "@/components/contact/OfficePhoneLinks";
 import { portalStatusLabel } from "@/lib/portal-labels";
 import { statusKey, type PortalContact } from "@/lib/portal-view";
 import Image from "next/image";
@@ -78,7 +79,7 @@ export function PortalContactBand({ contact }: { contact: PortalContact }) {
             <PortalLogo />
             <div>
               <h2 id="portal-contact-title">Contact HJMH</h2>
-              <p>Email or call the studio about your jobs.</p>
+              <p>Email, call, or WhatsApp the studio about your jobs.</p>
             </div>
           </div>
           <div className="portal-contact-field">
@@ -89,9 +90,7 @@ export function PortalContactBand({ contact }: { contact: PortalContact }) {
             <h3>Phone</h3>
             <div className="portal-contact-phones">
               {contact.phones.map((phone) => (
-                <a key={phone.href} href={phone.href}>
-                  {phone.label}
-                </a>
+                <OfficePhoneRow key={phone.href} phone={phone} variant="portal" />
               ))}
             </div>
           </div>
@@ -118,9 +117,7 @@ function PortalContactLinks({ contact, compact }: { contact: PortalContact; comp
       <p>Contact HJMH</p>
       <a href={`mailto:${contact.email}`}>{contact.email}</a>
       {contact.phones.map((phone) => (
-        <a key={phone.href} href={phone.href}>
-          {phone.label}
-        </a>
+        <OfficePhoneRow key={phone.href} phone={phone} variant="portal" />
       ))}
     </div>
   );

@@ -1,8 +1,10 @@
 import type gsap from "gsap";
 import type { ScrollTrigger } from "gsap/ScrollTrigger";
-import { animateBlurIn, scrollBatchReveal } from "./reveals";
+import { animateBlurIn, animateClientDirectory, scrollBatchReveal } from "./reveals";
 
 export function animateWorks(gsapApi: typeof gsap, scrollTrigger: typeof ScrollTrigger) {
+  animateClientDirectory(gsapApi, scrollTrigger);
+
   if (!window.location.hash) {
     animateBlurIn(gsapApi, ".works-hero .headline-hero > *", { stagger: 0.1, y: 26 });
   }

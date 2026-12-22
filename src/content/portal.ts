@@ -1,3 +1,4 @@
+import { officePhones } from "@/content/office-phone";
 import type { PortalClientRecord, PortalSettings } from "@/lib/portal-view";
 
 /**
@@ -27,10 +28,7 @@ import type { PortalClientRecord, PortalSettings } from "@/lib/portal-view";
 export const portalSettings = {
   sessionHours: 12,
   email: "office@hjmhinnovations.com",
-  phones: [
-    { label: "+234 803 289 5860", href: "tel:+2348032895860" },
-    { label: "+234 803 410 5215", href: "tel:+2348034105215" },
-  ],
+  phones: officePhones,
 } satisfies PortalSettings;
 
 export const portalClients: PortalClientRecord[] = [

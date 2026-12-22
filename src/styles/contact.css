@@ -135,6 +135,48 @@
   font-style: normal;
 }
 
+.office-phone-row {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+}
+
+.office-phone-call {
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.office-phone-call:hover {
+  text-decoration: underline;
+}
+
+.office-phone-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #e8f7ee;
+  color: #128c7e;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.office-phone-whatsapp:hover {
+  background: #d4f0df;
+  color: #0d6e63;
+}
+
+.office-phone-whatsapp:focus-visible,
+.office-phone-call:focus-visible {
+  outline: 2px solid #112448;
+  outline-offset: 3px;
+}
+
 .contact-address-footer {
   display: flex;
   flex-wrap: wrap;

@@ -1,6 +1,7 @@
 import { SiteSvg } from "@/components/decor/SiteSvg";
 import { SiteSvgImg } from "@/components/decor/SiteSvgImg";
 import { OpenServiceCategorySheetLink } from "@/components/sheets/OpenServiceCategorySheetLink";
+import { ClientLogoList } from "@/components/site/ClientLogoList";
 import Link from "next/link";
 
 export function HomePageContent() {
@@ -246,6 +247,15 @@ export function HomePageContent() {
                 </Link>
               </div>
             </div>
+          </div>
+        </section>
+        <section className="section hjmh-clients" aria-labelledby="hjmh-clients-title">
+          <div className="hjmh-clients-layout">
+            <div className="hjmh-clients-intro">
+              <h2 id="hjmh-clients-title">Our clients<span>Across industries</span></h2>
+              <p>Printing, production and branding for organisations of every size.</p>
+            </div>
+            <ClientLogoList />
           </div>
         </section>
         <section className="section hjmh-audiences" aria-labelledby="hjmh-audiences-title">

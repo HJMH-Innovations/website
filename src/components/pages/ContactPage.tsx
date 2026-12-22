@@ -1,3 +1,4 @@
+import { OfficePhoneRow } from "@/components/contact/OfficePhoneLinks";
 import { SiteSvg } from "@/components/decor/SiteSvg";
 import Link from "next/link";
 
@@ -75,10 +76,7 @@ export function ContactPage() {
             <div>
               <dt>Phone</dt>
               <dd>
-                <a href="tel:+2348032895860">+234 803 289 5860</a>
-              </dd>
-              <dd>
-                <a href="tel:+2348034105215">+234 803 410 5215</a>
+                <OfficePhoneRow />
               </dd>
             </div>
             <div>

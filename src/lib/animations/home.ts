@@ -50,12 +50,83 @@ export function animateHome(gsapApi: typeof gsap, scrollTrigger: typeof ScrollTr
     ease: "power2.out",
   });
 
+  scrollBatchReveal(gsapApi, scrollTrigger, ".hjmh-clients-intro > *", "top 92%", {
+    y: 22,
+    filter: "blur(6px)",
+    duration: 0.75,
+    stagger: 0.13,
+    ease: "power3.out",
+  });
+
+  const clientMotion = gsapApi.matchMedia();
+  clientMotion.add("(min-width: 1100px) and (prefers-reduced-motion: no-preference)", () => {
+    animateDesktopClientLogos(gsapApi);
+  });
+  clientMotion.add("(width < 1100px) and (prefers-reduced-motion: no-preference)", () => {
+    animateMobileClientLogos(gsapApi);
+  });
+
   scrollBatchReveal(gsapApi, scrollTrigger, ".hjmh-audiences .card-contact", "top 88%", {
     y: -48,
     rotation: (index: number) => (index % 2 === 0 ? -4 : 4),
     duration: 0.7,
     stagger: 0.1,
     ease: "back.out(1.2)",
+  });
+}
+
+function animateDesktopClientLogos(gsapApi: typeof gsap) {
+  const cards = gsapApi.utils.toArray<HTMLElement>(".hjmh-client-logo-card");
+  const topRow = cards.slice(0, 10);
+  const lowerRows = [cards.slice(10, 14), cards.slice(14, 18)];
+  const middle = topRow.length / 2;
+  const topPairs = topRow.slice(middle).map((card, index) => [topRow[middle - 1 - index], card]);
+  const lowerPairs = lowerRows.flatMap(([leftEdge, leftInner, rightInner, rightEdge]) => [
+    [leftInner, rightInner],
+    [leftEdge, rightEdge],
+  ]);
+
+  gsapApi.set(cards, {
+    autoAlpha: 0,
+    x: (index: number) => index < middle ? 14 : index < topRow.length ? -14 : 0,
+    y: (index: number) => index < topRow.length ? 12 : -20,
+    scale: 0.93,
+  });
+
+  const timeline = gsapApi.timeline({
+    defaults: { duration: 0.48, ease: "power2.out" },
+    scrollTrigger: {
+      trigger: ".hjmh-clients",
+      start: "top 92%",
+      end: "center center",
+      scrub: true,
+    },
+  });
+
+  [...topPairs, ...lowerPairs].forEach((pair, index) => {
+    timeline.to(pair, { autoAlpha: 1, x: 0, y: 0, scale: 1 }, index * 0.42);
+  });
+}
+
+function animateMobileClientLogos(gsapApi: typeof gsap) {
+  const tiles = gsapApi.utils.toArray<HTMLElement>(".hjmh-client-logo");
+
+  tiles.forEach((tile, index) => {
+    gsapApi.fromTo(tile, {
+      autoAlpha: 0,
+      y: -54,
+      rotation: index % 2 === 0 ? -5 : 5,
+    }, {
+      keyframes: [
+        { autoAlpha: 1, y: -39, duration: 0.22, ease: "power1.in" },
+        { y: 4, rotation: 0, duration: 0.32, ease: "power2.in" },
+        { y: -2, duration: 0.15, ease: "power2.out" },
+        { y: 0, duration: 0.2, ease: "sine.inOut" },
+      ],
+      delay: (index % 6) * 0.055,
+      clearProps: "opacity,visibility,transform",
+      scrollTrigger: { trigger: tile, start: "top 93%", once: true },
+    });
   });
 }
 
